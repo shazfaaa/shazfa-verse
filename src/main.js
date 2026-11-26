@@ -127,7 +127,18 @@ function applyLanguage(lang) {
     }
   });
 
+  // Update localized title/tooltip attributes
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    const val = key ? resolveKey(tr, key) : undefined;
+    if (typeof val === 'string') {
+      el.setAttribute('title', val);
+      el.setAttribute('aria-label', val);
+    }
+  });
+
   // Re-render dynamic JS sections in the selected language
+  renderHeroCaseStack();
   renderExperienceTimeline();
   renderSkills();
   renderCertificates();
@@ -300,53 +311,65 @@ function renderBackgroundStars() {
   container.innerHTML = glints.map(createStarGlintMarkup).join('') + dots.map(createStardustDotMarkup).join('');
 }
 
+// Plump hand-drawn 5-point doodle star & soft bubbly 4-point puff sparkle for scenic cover
+const DOODLE_STAR_5_PATH =
+  'M12 1.8 C12.9 1.8 14.3 6.3 15.1 7.1 C15.9 7.9 20.6 8.3 20.9 9.2 C21.2 10.1 17.6 13.1 17.3 14.1 C17 15.1 18.2 19.7 17.4 20.3 C16.6 20.9 12.9 18.3 12 18.3 C11.1 18.3 7.4 20.9 6.6 20.3 C5.8 19.7 7 15.1 6.7 14.1 C6.4 13.1 2.8 10.1 3.1 9.2 C3.4 8.3 8.1 7.9 8.9 7.1 C9.7 6.3 11.1 1.8 12 1.8 Z';
+
+const PUFF_SPARKLE_4_PATH =
+  'M12 1.5 C13.2 8.2 15.8 10.8 22.5 12 C15.8 13.2 13.2 15.8 12 22.5 C10.8 15.8 8.2 13.2 1.5 12 C8.2 10.8 10.8 8.2 12 1.5 Z';
+
+function createCoverStarMarkup({ top, left, size, delay, duration, color, kind, rot }) {
+  const path = kind === 'five' ? DOODLE_STAR_5_PATH : PUFF_SPARKLE_4_PATH;
+  return `
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class="absolute select-none animate-gentle-star sticker-star-glow ${color}"
+      style="top:${top};left:${left};width:${size}px;height:${size}px;animation-delay:${delay};animation-duration:${duration};transform:rotate(${rot}deg);"
+    >
+      <path d="${path}" />
+    </svg>`;
+}
+
 function renderHeroScatteredStars() {
   const container = document.getElementById('hero-scattered-stars');
   if (!container) return;
 
-  // Slim glowing 4-point starlight glints (matching starry sky reference)
-  const heroGlints = [
-    { top: '6%', left: '7%', size: 17, delay: '0s', duration: '5.2s', color: 'text-[#7DA7D9]/80 dark:text-white/90' },
-    { top: '11%', left: '21%', size: 11, delay: '1.1s', duration: '5.8s', color: 'text-[#72E2E6]/85 dark:text-[#72E2E6]/90' },
-    { top: '6%', left: '37%', size: 9, delay: '0.5s', duration: '4.9s', color: 'text-[#E0C860]/85 dark:text-[#FFF7CC]/85' },
-    { top: '7%', left: '64%', size: 10, delay: '1.5s', duration: '5.4s', color: 'text-[#7DA7D9]/75 dark:text-white/85' },
-    { top: '10%', left: '80%', size: 18, delay: '0.7s', duration: '6.0s', color: 'text-[#72E2E6]/85 dark:text-white/95' },
-    { top: '7%', left: '92%', size: 13, delay: '1.8s', duration: '5.5s', color: 'text-[#7DA7D9]/80 dark:text-[#72E2E6]/85' },
+  // Playful plump 5-point doodle stars & bubbly 4-point sparkles across the scenic sky
+  const coverStars = [
+    { top: '8%', left: '29%', size: 18, delay: '0s', duration: '5.2s', color: 'text-[#FFF7CC]', kind: 'five', rot: -12 },
+    { top: '13%', left: '36%', size: 13, delay: '1.1s', duration: '4.8s', color: 'text-white/95', kind: 'puff', rot: 8 },
+    { top: '9%', left: '61%', size: 15, delay: '0.6s', duration: '5.5s', color: 'text-[#DCEEFF]', kind: 'puff', rot: -6 },
+    { top: '12%', left: '72%', size: 20, delay: '1.4s', duration: '5.9s', color: 'text-[#FFF7CC]', kind: 'five', rot: 14 },
+    { top: '7%', left: '84%', size: 12, delay: '0.3s', duration: '4.7s', color: 'text-[#72E2E6]', kind: 'puff', rot: 5 },
 
-    { top: '21%', left: '11%', size: 14, delay: '2.0s', duration: '5.6s', color: 'text-[#72E2E6]/85 dark:text-white/90' },
-    { top: '28%', left: '24%', size: 9, delay: '0.9s', duration: '5.1s', color: 'text-[#E0C860]/80 dark:text-[#FFF7CC]/80' },
-    { top: '37%', left: '5%', size: 16, delay: '2.2s', duration: '6.1s', color: 'text-[#7DA7D9]/80 dark:text-[#72E2E6]/90' },
-    { top: '47%', left: '15%', size: 11, delay: '0.4s', duration: '4.8s', color: 'text-[#72E2E6]/80 dark:text-white/85' },
-    { top: '59%', left: '8%', size: 13, delay: '1.3s', duration: '5.7s', color: 'text-[#E0C860]/85 dark:text-[#FFF7CC]/85' },
+    { top: '23%', left: '26%', size: 14, delay: '1.8s', duration: '5.3s', color: 'text-[#72E2E6]/95', kind: 'puff', rot: -10 },
+    { top: '31%', left: '14%', size: 19, delay: '0.9s', duration: '6.0s', color: 'text-[#FFF7CC]/95', kind: 'five', rot: 16 },
+    { top: '42%', left: '8%', size: 13, delay: '2.1s', duration: '5.1s', color: 'text-white/90', kind: 'puff', rot: -8 },
+    { top: '49%', left: '16%', size: 16, delay: '0.5s', duration: '5.6s', color: 'text-[#DCEEFF]', kind: 'five', rot: -18 },
+    { top: '63%', left: '12%', size: 14, delay: '1.5s', duration: '5.4s', color: 'text-[#FFF7CC]/90', kind: 'puff', rot: 10 },
 
-    { top: '20%', left: '88%', size: 15, delay: '1.2s', duration: '5.4s', color: 'text-[#7DA7D9]/80 dark:text-white/90' },
-    { top: '29%', left: '75%', size: 10, delay: '2.4s', duration: '5.9s', color: 'text-[#72E2E6]/80 dark:text-[#72E2E6]/85' },
-    { top: '39%', left: '85%', size: 19, delay: '1.6s', duration: '6.2s', color: 'text-[#72E2E6]/90 dark:text-white/95' },
-    { top: '49%', left: '94%', size: 12, delay: '0.3s', duration: '5.2s', color: 'text-[#7DA7D9]/75 dark:text-[#FFF7CC]/85' },
-    { top: '61%', left: '89%', size: 14, delay: '1.9s', duration: '5.8s', color: 'text-[#7DA7D9]/80 dark:text-[#72E2E6]/85' },
-
-    { top: '72%', left: '11%', size: 18, delay: '1.7s', duration: '6.0s', color: 'text-[#7DA7D9]/80 dark:text-white/90' },
-    { top: '80%', left: '25%', size: 11, delay: '0.6s', duration: '5.0s', color: 'text-[#72E2E6]/80 dark:text-[#72E2E6]/85' },
-    { top: '87%', left: '17%', size: 13, delay: '2.3s', duration: '5.9s', color: 'text-[#E0C860]/80 dark:text-[#FFF7CC]/80' },
-    { top: '88%', left: '38%', size: 9, delay: '1.1s', duration: '5.3s', color: 'text-[#7DA7D9]/70 dark:text-white/80' },
-    { top: '87%', left: '63%', size: 10, delay: '0.8s', duration: '5.6s', color: 'text-[#72E2E6]/75 dark:text-[#FFF7CC]/80' },
-    { top: '74%', left: '76%', size: 14, delay: '2.1s', duration: '5.7s', color: 'text-[#72E2E6]/85 dark:text-white/90' },
-    { top: '81%', left: '88%', size: 17, delay: '1.0s', duration: '5.8s', color: 'text-[#7DA7D9]/85 dark:text-[#72E2E6]/90' },
-    { top: '90%', left: '81%', size: 11, delay: '2.5s', duration: '6.1s', color: 'text-[#E0C860]/80 dark:text-[#FFF7CC]/80' },
+    { top: '26%', left: '74%', size: 14, delay: '1.2s', duration: '5.2s', color: 'text-white/95', kind: 'puff', rot: 12 },
+    { top: '34%', left: '88%', size: 19, delay: '2.3s', duration: '5.8s', color: 'text-[#FFF7CC]', kind: 'five', rot: -14 },
+    { top: '53%', left: '84%', size: 15, delay: '0.8s', duration: '5.0s', color: 'text-[#72E2E6]', kind: 'puff', rot: 6 },
+    { top: '64%', left: '77%', size: 17, delay: '1.7s', duration: '5.7s', color: 'text-[#FFF7CC]/95', kind: 'five', rot: 18 },
+    { top: '72%', left: '28%', size: 13, delay: '1.0s', duration: '5.1s', color: 'text-[#DCEEFF]/90', kind: 'puff', rot: -5 },
+    { top: '73%', left: '68%', size: 15, delay: '2.0s', duration: '5.5s', color: 'text-white/90', kind: 'puff', rot: 9 },
   ];
 
-  // Deterministic fine stardust pinpoints across the Hero sky
-  const stardustDots = Array.from({ length: 56 }, (_, i) => {
-    const leftVal = ((i * 37 + 11) % 94) + 3;
-    const topVal = ((i * 53 + 7) % 90) + 4;
-    const sizeVal = i % 5 === 0 ? 3 : i % 2 === 0 ? 2 : 1.5;
-    const delayVal = ((i * 0.37) % 3.2).toFixed(2);
-    const durVal = (2.4 + ((i * 0.29) % 2.1)).toFixed(2);
+  // Delicate upper-sky twinkling stardust pinpoints
+  const stardustDots = Array.from({ length: 34 }, (_, i) => {
+    const leftVal = ((i * 37 + 9) % 92) + 4;
+    const topVal = ((i * 29 + 5) % 62) + 4;
+    const sizeVal = i % 4 === 0 ? 3 : 2;
+    const delayVal = ((i * 0.41) % 3.2).toFixed(2);
+    const durVal = (2.6 + ((i * 0.31) % 2.0)).toFixed(2);
     const palette = [
-      'text-[#7DA7D9]/65 dark:text-white/85',
-      'text-[#72E2E6]/75 dark:text-[#72E2E6]/85',
-      'text-[#E0C860]/70 dark:text-[#FFF7CC]/80',
-      'text-[#FFFFFF] dark:text-white/90',
+      'text-white/90',
+      'text-[#FFF7CC]/90',
+      'text-[#72E2E6]/85',
+      'text-[#DCEEFF]/90',
     ];
     return {
       top: `${topVal}%`,
@@ -360,7 +383,7 @@ function renderHeroScatteredStars() {
 
   container.innerHTML =
     stardustDots.map(createStardustDotMarkup).join('') +
-    heroGlints.map(createStarGlintMarkup).join('');
+    coverStars.map(createCoverStarMarkup).join('');
 }
 
 function initHeroFlyingStars() {
@@ -372,23 +395,21 @@ function initHeroFlyingStars() {
     return;
   }
 
-  const colors = [
-    'text-[#72E2E6]',
-    'text-[#7DA7D9] dark:text-white',
-    'text-[#E0C860] dark:text-[#FFF7CC]',
-  ];
+  const colors = ['text-[#FFF7CC]', 'text-white', 'text-[#72E2E6]', 'text-[#DCEEFF]'];
 
   const spawnStar = (originXPercent, originYPercent, tx, ty, delayMs = 0) => {
-    if (layer.childElementCount >= 22) return;
+    if (layer.childElementCount >= 24) return;
 
     const star = document.createElement('span');
     const color = colors[Math.floor(Math.random() * colors.length)];
-    const isDot = Math.random() < 0.28;
-    const size = isDot ? 3 + Math.floor(Math.random() * 2) : 11 + Math.floor(Math.random() * 9);
+    const roll = Math.random();
+    const isDot = roll < 0.2;
+    const useFivePoint = roll >= 0.55;
+    const size = isDot ? 4 : 13 + Math.floor(Math.random() * 10);
     const dur = (1.15 + Math.random() * 0.45).toFixed(2);
-    const rot = `${Math.round((Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 55))}deg`;
+    const rot = `${Math.round((Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 75))}deg`;
 
-    star.className = `hero-flying-star ${color} ${isDot ? 'stardust-dot' : 'starlight-glint'}`;
+    star.className = `hero-flying-star ${color} ${isDot ? 'stardust-dot' : 'sticker-star-glow'}`;
     star.style.left = `${originXPercent}%`;
     star.style.top = `${originYPercent}%`;
     star.style.width = `${size}px`;
@@ -397,7 +418,8 @@ function initHeroFlyingStars() {
     if (isDot) {
       star.style.backgroundColor = 'currentColor';
     } else {
-      star.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full block"><path d="${STARLIGHT_PATH}" /></svg>`;
+      const path = useFivePoint ? DOODLE_STAR_5_PATH : PUFF_SPARKLE_4_PATH;
+      star.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full block"><path d="${path}" /></svg>`;
     }
 
     star.style.setProperty('--tx', `${Math.round(tx)}px`);
@@ -445,7 +467,7 @@ function initHeroFlyingStars() {
 
   box.addEventListener('mousemove', (e) => {
     const now = performance.now();
-    if (now - lastMoveTime < 260) return;
+    if (now - lastMoveTime < 240) return;
     lastMoveTime = now;
 
     const rect = box.getBoundingClientRect();
@@ -458,6 +480,132 @@ function initHeroFlyingStars() {
 
     spawnStar(relX, relY, dirX, dirY, 0);
   }, { passive: true });
+}
+
+/* ================================================================ */
+/* 2B. HERO COVER INTERACTIVE STICKERS & STACKED CASE STUDY DECK    */
+/* ================================================================ */
+let heroStackOrder = [
+  { id: 'runa-citizen-management', tag: 'LARAVEL 12', shortTitle: 'RUNA — SMART HOUSING' },
+  { id: 'unimate-technofair', tag: 'FIGMA UI/UX', shortTitle: 'UNIMATE — STUDENT HUB' },
+  { id: 'learnify-dicoding', tag: 'FULL-STACK', shortTitle: 'LEARNIFY — AI LEARNING' },
+];
+
+function renderHeroCaseStack() {
+  const container = document.getElementById('hero-case-stack');
+  if (!container) return;
+
+  const allProjects = getAllProjects(currentLang);
+  const trHero = t(currentLang).hero;
+
+  const cards = heroStackOrder
+    .map((meta) => {
+      const proj = allProjects.find((p) => p.id === meta.id);
+      if (!proj) return null;
+      return {
+        id: proj.id,
+        tag: meta.tag,
+        shortTitle: meta.shortTitle,
+        year: proj.year,
+        coverImage: proj.coverImage,
+        title: proj.title,
+      };
+    })
+    .filter(Boolean);
+
+  if (!cards.length) return;
+
+  const [front, mid, back] = cards;
+
+  container.innerHTML = `
+    <div class="relative w-full">
+      ${
+        back
+          ? `<button
+              type="button"
+              data-hero-stack-cycle="true"
+              aria-label="${escapeHtml(trHero.nextPreview)}"
+              class="absolute -top-5 inset-x-4 h-12 rounded-2xl bg-[#1E344B]/35 backdrop-blur-md border border-white/25 px-3 py-2 flex items-center justify-between text-[10px] font-mono text-white/65 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
+            >
+              <span class="truncate">${escapeHtml(back.tag)}</span>
+              <span>${escapeHtml(back.year)}</span>
+            </button>`
+          : ''
+      }
+      ${
+        mid
+          ? `<button
+              type="button"
+              data-hero-stack-cycle="true"
+              aria-label="${escapeHtml(trHero.nextPreview)}"
+              class="absolute -top-2.5 inset-x-2 h-14 rounded-2xl bg-[#1E344B]/45 backdrop-blur-md border border-white/30 px-3 py-2 flex items-center justify-between text-[10px] font-mono text-white/75 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
+            >
+              <span class="truncate">${escapeHtml(mid.tag)} · ${escapeHtml(mid.shortTitle)}</span>
+              <span>${escapeHtml(mid.year)}</span>
+            </button>`
+          : ''
+      }
+      <div class="relative z-10 rounded-2xl bg-[#1C3146]/55 dark:bg-[#0F1C2A]/72 backdrop-blur-xl border border-white/40 dark:border-white/25 p-2.5 shadow-xl shadow-[#0E1A26]/35 flex items-center gap-3 hover:border-[#FFF7CC]/75 transition-all duration-200">
+        <button
+          type="button"
+          data-hero-open-project="${escapeHtml(front.id)}"
+          class="flex items-center gap-3 flex-1 min-w-0 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF7CC] rounded-xl"
+        >
+          <img
+            src="${escapeHtml(front.coverImage)}"
+            alt="${escapeHtml(front.title)}"
+            referrerpolicy="no-referrer"
+            class="w-14 h-14 rounded-xl object-cover object-top border border-white/35 bg-[#2F4860] shrink-0 group-hover:scale-105 transition-transform duration-200"
+          />
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-[#DCEEFF]/85">
+              <span class="uppercase tracking-wider truncate">${escapeHtml(front.tag)}</span>
+              <span class="tabular-nums shrink-0">${escapeHtml(front.year)}</span>
+            </div>
+            <p class="font-syne font-bold text-xs text-white truncate tracking-tight">
+              ${escapeHtml(front.shortTitle)}
+            </p>
+            <div class="flex items-center justify-between pt-0.5 text-[11px] font-medium text-[#FFF7CC] group-hover:text-white transition-colors">
+              <span>${escapeHtml(trHero.viewCaseStudy)}</span>
+              <span class="text-sm leading-none transition-transform duration-200 group-hover:translate-x-0.5">›</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-hero-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-hero-open-project');
+      if (id) openCaseStudyModal(id);
+    });
+  });
+
+  container.querySelectorAll('[data-hero-stack-cycle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      heroStackOrder = [...heroStackOrder.slice(1), heroStackOrder[0]];
+      renderHeroCaseStack();
+    });
+  });
+}
+
+function initHeroFilterStickers() {
+  document.querySelectorAll('[data-hero-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-hero-filter');
+      if (filter) {
+        const targetFilterBtn = document.querySelector(`.works-filter-btn[data-filter="${filter}"]`);
+        if (targetFilterBtn) {
+          targetFilterBtn.click();
+        }
+      }
+      const worksSection = document.getElementById('works');
+      if (worksSection) {
+        worksSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
 }
 
 function renderMarqueeRibbons() {
@@ -1963,6 +2111,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (profileImg) {
     profileImg.setAttribute('src', `${import.meta.env.BASE_URL}images/profile-shazfa.png`);
   }
+  const heroScenicBg = document.getElementById('hero-scenic-bg');
+  if (heroScenicBg) {
+    heroScenicBg.setAttribute('src', `${import.meta.env.BASE_URL}images/hero-scenic-sky.jpg`);
+  }
   initTheme();
   initLanguageSwitcher();
   initNavbarAndScroll();
@@ -1975,6 +2127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMarqueeRibbons();
   applyLanguage(currentLang);
   initWorksFilter();
+  initHeroFilterStickers();
   initNavbarScrollSpy();
   initKeyboardShortcuts();
 });

@@ -13,9 +13,8 @@ export const TRANSLATIONS = {
       collab: "Let's Collab",
     },
     hero: {
-      bio: "Hello there! I'm Shazfa—an Information Systems fresh graduate from Universitas Gunadarma combining UI/UX design in Figma, full-stack web development with Laravel, and agile Scrum & UAT testing.",
-      ctaKnowMe: 'GET TO KNOW ME',
-      ctaTalk: "LET'S TALK",
+      viewCaseStudy: 'View Case Study',
+      nextPreview: 'Next featured project',
     },
     about: {
       badge: 'about me',
@@ -33,7 +32,7 @@ export const TRANSLATIONS = {
     },
     education: {
       heading: 'Education',
-      degree: 'Information Systems — 3.71 / 4.00 GPA',
+      degree: 'Information Systems — 3.73 / 4.00 GPA',
       faculty: 'Faculty of Computer Science & Information Technology · Depok, Indonesia',
       period: 'Sep 2022 — Aug 2026',
     },
@@ -192,9 +191,8 @@ export const TRANSLATIONS = {
       collab: 'Kolaborasi',
     },
     hero: {
-      bio: 'Halo! Saya Shazfa—fresh graduate Sistem Informasi Universitas Gunadarma yang memadukan desain UI/UX di Figma, pengembangan web full-stack dengan Laravel, serta agile Scrum & pengujian UAT.',
-      ctaKnowMe: 'KENALI SAYA',
-      ctaTalk: 'HUBUNGI SAYA',
+      viewCaseStudy: 'Lihat Studi Kasus',
+      nextPreview: 'Proyek unggulan berikutnya',
     },
     about: {
       badge: 'tentang saya',
@@ -212,7 +210,7 @@ export const TRANSLATIONS = {
     },
     education: {
       heading: 'Pendidikan',
-      degree: 'Sistem Informasi — IPK 3,71 / 4,00',
+      degree: 'Sistem Informasi — IPK 3,73 / 4,00',
       faculty: 'Fakultas Ilmu Komputer & Teknologi Informasi · Depok, Indonesia',
       period: 'Sep 2022 — Agu 2026',
     },

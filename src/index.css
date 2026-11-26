@@ -85,6 +85,31 @@
   text-shadow: 0 0 16px rgba(255, 247, 204, 0.45);
 }
 
+.hero-cover-title {
+  text-shadow: 0 8px 28px rgba(18, 34, 52, 0.42), 0 2px 8px rgba(18, 34, 52, 0.25);
+}
+
+.hero-sticker-tag {
+  position: relative;
+}
+
+.hero-sticker-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(225deg, #2F4860 48%, rgba(255, 255, 255, 0.55) 52%);
+  border-top-right-radius: 0.75rem;
+  border-bottom-left-radius: 4px;
+  pointer-events: none;
+}
+
+.sticker-star-glow {
+  filter: drop-shadow(0 3px 8px rgba(18, 34, 52, 0.35)) drop-shadow(0 0 10px rgba(255, 247, 204, 0.55));
+}
+
 /* Smooth continuous marquee */
 @keyframes marquee {
   0% { transform: translateX(0%); }
