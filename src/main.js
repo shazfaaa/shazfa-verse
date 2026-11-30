@@ -138,7 +138,6 @@ function applyLanguage(lang) {
   });
 
   // Re-render dynamic JS sections in the selected language
-  renderHeroCaseStack();
   renderExperienceTimeline();
   renderSkills();
   renderCertificates();
@@ -256,9 +255,11 @@ function initContactCopy() {
 }
 
 /* ================================================================ */
-/* 2. DECORATIVE STARS & MARQUEE RIBBONS                            */
+/* 2. REFINED OPTICAL STARLIGHT & MARQUEE RIBBONS                   */
 /* ================================================================ */
-const STARLIGHT_PATH = 'M12 0 L13.85 10.15 L24 12 L13.85 13.85 L12 24 L10.15 13.85 L0 12 L10.15 10.15 Z';
+// Razor-sharp optical 4-point lens glint (editorial, crisp crosshair proportions)
+const STARLIGHT_PATH = 'M12 0 L12.85 11.15 L24 12 L12.85 12.85 L12 24 L11.15 12.85 L0 12 L11.15 11.15 Z';
+const HAIRLINE_GLINT_PATH = 'M12 1 L12.55 11.45 L23 12 L12.55 12.55 L12 23 L11.45 12.55 L1 12 L11.45 11.45 Z';
 
 function createStarGlintMarkup({ top, left, size, delay, duration, color }) {
   return `
@@ -287,46 +288,40 @@ function renderBackgroundStars() {
   if (!container) return;
 
   const glints = [
-    { top: '7%', left: '5%', size: 15, delay: '0s', duration: '5.8s', color: 'text-[#7DA7D9]/70 dark:text-[#72E2E6]/75' },
-    { top: '14%', left: '92%', size: 17, delay: '1.1s', duration: '6.4s', color: 'text-[#72E2E6]/75 dark:text-white/80' },
-    { top: '25%', left: '4%', size: 12, delay: '0.6s', duration: '5.5s', color: 'text-[#7DA7D9]/65 dark:text-[#FFF7CC]/70' },
-    { top: '37%', left: '94%', size: 16, delay: '1.7s', duration: '6.1s', color: 'text-[#7DA7D9]/70 dark:text-[#72E2E6]/75' },
-    { top: '49%', left: '5%', size: 14, delay: '0.9s', duration: '6.8s', color: 'text-[#72E2E6]/65 dark:text-white/75' },
-    { top: '62%', left: '92%', size: 15, delay: '2.1s', duration: '5.9s', color: 'text-[#E0C860]/75 dark:text-[#FFF7CC]/70' },
-    { top: '75%', left: '6%', size: 16, delay: '1.4s', duration: '6.3s', color: 'text-[#7DA7D9]/70 dark:text-[#72E2E6]/75' },
-    { top: '88%', left: '91%', size: 15, delay: '0.4s', duration: '5.7s', color: 'text-[#72E2E6]/70 dark:text-white/75' },
+    { top: '9%', left: '5%', size: 12, delay: '0s', duration: '6.4s', color: 'text-[#7DA7D9]/45 dark:text-[#DCEEFF]/45' },
+    { top: '22%', left: '93%', size: 13, delay: '1.2s', duration: '7.0s', color: 'text-[#7DA7D9]/40 dark:text-white/45' },
+    { top: '44%', left: '4%', size: 11, delay: '0.8s', duration: '6.8s', color: 'text-[#7DA7D9]/40 dark:text-[#DCEEFF]/40' },
+    { top: '66%', left: '93%', size: 12, delay: '1.9s', duration: '6.5s', color: 'text-[#7DA7D9]/40 dark:text-white/40' },
+    { top: '86%', left: '6%', size: 11, delay: '0.5s', duration: '6.2s', color: 'text-[#7DA7D9]/40 dark:text-[#DCEEFF]/40' },
   ];
 
   const dots = [
-    { top: '10%', left: '9%', size: 2.5, delay: '0.3s', duration: '3.2s', color: 'text-[#7DA7D9]/60 dark:text-white/70' },
-    { top: '20%', left: '89%', size: 2, delay: '1.4s', duration: '2.9s', color: 'text-[#72E2E6]/65 dark:text-[#72E2E6]/75' },
-    { top: '32%', left: '7%', size: 2, delay: '2.1s', duration: '3.4s', color: 'text-[#E0C860]/70 dark:text-[#FFF7CC]/75' },
-    { top: '44%', left: '91%', size: 2.5, delay: '0.8s', duration: '3.0s', color: 'text-[#7DA7D9]/60 dark:text-white/70' },
-    { top: '57%', left: '4%', size: 2.5, delay: '1.9s', duration: '3.5s', color: 'text-[#72E2E6]/65 dark:text-[#72E2E6]/75' },
-    { top: '69%', left: '95%', size: 2, delay: '0.5s', duration: '2.8s', color: 'text-[#7DA7D9]/60 dark:text-white/70' },
-    { top: '82%', left: '8%', size: 2.5, delay: '1.2s', duration: '3.3s', color: 'text-[#E0C860]/70 dark:text-[#FFF7CC]/70' },
-    { top: '92%', left: '86%', size: 2, delay: '2.4s', duration: '3.1s', color: 'text-[#72E2E6]/65 dark:text-white/70' },
+    { top: '14%', left: '9%', size: 2, delay: '0.4s', duration: '3.8s', color: 'text-[#7DA7D9]/45 dark:text-white/45' },
+    { top: '34%', left: '90%', size: 2, delay: '1.5s', duration: '3.6s', color: 'text-[#7DA7D9]/40 dark:text-[#DCEEFF]/45' },
+    { top: '55%', left: '6%', size: 2, delay: '2.1s', duration: '4.0s', color: 'text-[#7DA7D9]/40 dark:text-white/40' },
+    { top: '76%', left: '91%', size: 2, delay: '0.9s', duration: '3.7s', color: 'text-[#7DA7D9]/40 dark:text-[#DCEEFF]/45' },
   ];
 
   container.innerHTML = glints.map(createStarGlintMarkup).join('') + dots.map(createStardustDotMarkup).join('');
 }
 
-// Plump hand-drawn 5-point doodle star & soft bubbly 4-point puff sparkle for scenic cover
-const DOODLE_STAR_5_PATH =
-  'M12 1.8 C12.9 1.8 14.3 6.3 15.1 7.1 C15.9 7.9 20.6 8.3 20.9 9.2 C21.2 10.1 17.6 13.1 17.3 14.1 C17 15.1 18.2 19.7 17.4 20.3 C16.6 20.9 12.9 18.3 12 18.3 C11.1 18.3 7.4 20.9 6.6 20.3 C5.8 19.7 7 15.1 6.7 14.1 C6.4 13.1 2.8 10.1 3.1 9.2 C3.4 8.3 8.1 7.9 8.9 7.1 C9.7 6.3 11.1 1.8 12 1.8 Z';
-
-const PUFF_SPARKLE_4_PATH =
-  'M12 1.5 C13.2 8.2 15.8 10.8 22.5 12 C15.8 13.2 13.2 15.8 12 22.5 C10.8 15.8 8.2 13.2 1.5 12 C8.2 10.8 10.8 8.2 12 1.5 Z';
-
-function createCoverStarMarkup({ top, left, size, delay, duration, color, kind, rot }) {
-  const path = kind === 'five' ? DOODLE_STAR_5_PATH : PUFF_SPARKLE_4_PATH;
+function createFallingStarMarkup({ left, size, delay, duration, swayX, endX, opacity, color, kind }) {
+  if (kind === 'mote') {
+    return `
+      <span
+        aria-hidden="true"
+        class="hero-falling-star rounded-full ${color}"
+        style="left:${left};width:${size}px;height:${size}px;background-color:currentColor;box-shadow:0 0 6px rgba(255,255,255,0.75);--fall-delay:${delay};--fall-dur:${duration};--sway-x:${swayX};--end-x:${endX};--star-opacity:${opacity};"
+      ></span>`;
+  }
+  const path = kind === 'hairline' ? HAIRLINE_GLINT_PATH : STARLIGHT_PATH;
   return `
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="currentColor"
-      class="absolute select-none animate-gentle-star sticker-star-glow ${color}"
-      style="top:${top};left:${left};width:${size}px;height:${size}px;animation-delay:${delay};animation-duration:${duration};transform:rotate(${rot}deg);"
+      class="hero-falling-star optical-star-glow ${color}"
+      style="left:${left};width:${size}px;height:${size}px;--fall-delay:${delay};--fall-dur:${duration};--sway-x:${swayX};--end-x:${endX};--star-opacity:${opacity};"
     >
       <path d="${path}" />
     </svg>`;
@@ -336,41 +331,28 @@ function renderHeroScatteredStars() {
   const container = document.getElementById('hero-scattered-stars');
   if (!container) return;
 
-  // Playful plump 5-point doodle stars & bubbly 4-point sparkles across the scenic sky
-  const coverStars = [
-    { top: '8%', left: '29%', size: 18, delay: '0s', duration: '5.2s', color: 'text-[#FFF7CC]', kind: 'five', rot: -12 },
-    { top: '13%', left: '36%', size: 13, delay: '1.1s', duration: '4.8s', color: 'text-white/95', kind: 'puff', rot: 8 },
-    { top: '9%', left: '61%', size: 15, delay: '0.6s', duration: '5.5s', color: 'text-[#DCEEFF]', kind: 'puff', rot: -6 },
-    { top: '12%', left: '72%', size: 20, delay: '1.4s', duration: '5.9s', color: 'text-[#FFF7CC]', kind: 'five', rot: 14 },
-    { top: '7%', left: '84%', size: 12, delay: '0.3s', duration: '4.7s', color: 'text-[#72E2E6]', kind: 'puff', rot: 5 },
-
-    { top: '23%', left: '26%', size: 14, delay: '1.8s', duration: '5.3s', color: 'text-[#72E2E6]/95', kind: 'puff', rot: -10 },
-    { top: '31%', left: '14%', size: 19, delay: '0.9s', duration: '6.0s', color: 'text-[#FFF7CC]/95', kind: 'five', rot: 16 },
-    { top: '42%', left: '8%', size: 13, delay: '2.1s', duration: '5.1s', color: 'text-white/90', kind: 'puff', rot: -8 },
-    { top: '49%', left: '16%', size: 16, delay: '0.5s', duration: '5.6s', color: 'text-[#DCEEFF]', kind: 'five', rot: -18 },
-    { top: '63%', left: '12%', size: 14, delay: '1.5s', duration: '5.4s', color: 'text-[#FFF7CC]/90', kind: 'puff', rot: 10 },
-
-    { top: '26%', left: '74%', size: 14, delay: '1.2s', duration: '5.2s', color: 'text-white/95', kind: 'puff', rot: 12 },
-    { top: '34%', left: '88%', size: 19, delay: '2.3s', duration: '5.8s', color: 'text-[#FFF7CC]', kind: 'five', rot: -14 },
-    { top: '53%', left: '84%', size: 15, delay: '0.8s', duration: '5.0s', color: 'text-[#72E2E6]', kind: 'puff', rot: 6 },
-    { top: '64%', left: '77%', size: 17, delay: '1.7s', duration: '5.7s', color: 'text-[#FFF7CC]/95', kind: 'five', rot: 18 },
-    { top: '72%', left: '28%', size: 13, delay: '1.0s', duration: '5.1s', color: 'text-[#DCEEFF]/90', kind: 'puff', rot: -5 },
-    { top: '73%', left: '68%', size: 15, delay: '2.0s', duration: '5.5s', color: 'text-white/90', kind: 'puff', rot: 9 },
+  // Understated optical starlight glints & fine light motes drifting calmly downward
+  const fallingStars = [
+    { left: '8%', size: 11, delay: '-2.2s', duration: '21s', swayX: '10px', endX: '-6px', opacity: 0.58, color: 'text-white', kind: 'hairline' },
+    { left: '16%', size: 2.5, delay: '-9.4s', duration: '18s', swayX: '-8px', endX: '6px', opacity: 0.65, color: 'text-[#E6F2FF]', kind: 'mote' },
+    { left: '25%', size: 9, delay: '-5.8s', duration: '23s', swayX: '12px', endX: '-8px', opacity: 0.52, color: 'text-[#FFFDF0]', kind: 'glint' },
+    { left: '34%', size: 2, delay: '-14.2s', duration: '19s', swayX: '-9px', endX: '8px', opacity: 0.6, color: 'text-white', kind: 'mote' },
+    { left: '43%', size: 12, delay: '-4.1s', duration: '25s', swayX: '9px', endX: '-6px', opacity: 0.54, color: 'text-white', kind: 'hairline' },
+    { left: '53%', size: 2.5, delay: '-11.6s', duration: '17.5s', swayX: '-10px', endX: '7px', opacity: 0.62, color: 'text-[#E6F2FF]', kind: 'mote' },
+    { left: '62%', size: 10, delay: '-7.5s', duration: '22s', swayX: '11px', endX: '-8px', opacity: 0.55, color: 'text-[#FFFDF0]', kind: 'glint' },
+    { left: '72%', size: 2, delay: '-15.8s', duration: '20s', swayX: '-8px', endX: '6px', opacity: 0.58, color: 'text-white', kind: 'mote' },
+    { left: '81%', size: 12, delay: '-3.0s', duration: '24s', swayX: '10px', endX: '-7px', opacity: 0.6, color: 'text-white', kind: 'hairline' },
+    { left: '91%', size: 2.5, delay: '-10.1s', duration: '19.5s', swayX: '-9px', endX: '5px', opacity: 0.64, color: 'text-[#E6F2FF]', kind: 'mote' },
   ];
 
-  // Delicate upper-sky twinkling stardust pinpoints
-  const stardustDots = Array.from({ length: 34 }, (_, i) => {
-    const leftVal = ((i * 37 + 9) % 92) + 4;
-    const topVal = ((i * 29 + 5) % 62) + 4;
-    const sizeVal = i % 4 === 0 ? 3 : 2;
-    const delayVal = ((i * 0.41) % 3.2).toFixed(2);
-    const durVal = (2.6 + ((i * 0.31) % 2.0)).toFixed(2);
-    const palette = [
-      'text-white/90',
-      'text-[#FFF7CC]/90',
-      'text-[#72E2E6]/85',
-      'text-[#DCEEFF]/90',
-    ];
+  // Subtle distant pinpoint stars in upper sky for quiet atmospheric depth
+  const stardustDots = Array.from({ length: 18 }, (_, i) => {
+    const leftVal = ((i * 43 + 9) % 90) + 5;
+    const topVal = ((i * 21 + 6) % 48) + 4;
+    const sizeVal = i % 5 === 0 ? 2 : 1.5;
+    const delayVal = ((i * 0.55) % 4.0).toFixed(2);
+    const durVal = (3.6 + ((i * 0.37) % 2.4)).toFixed(2);
+    const palette = ['text-white/65', 'text-[#E6F2FF]/60', 'text-[#FFFDF0]/55'];
     return {
       top: `${topVal}%`,
       left: `${leftVal}%`,
@@ -383,213 +365,102 @@ function renderHeroScatteredStars() {
 
   container.innerHTML =
     stardustDots.map(createStardustDotMarkup).join('') +
-    coverStars.map(createCoverStarMarkup).join('');
+    fallingStars.map(createFallingStarMarkup).join('');
 }
 
-function initHeroFlyingStars() {
-  const box = document.getElementById('hero-title-box');
-  const layer = document.getElementById('hero-flying-stars');
-  if (!box || !layer) return;
+function initHeroCursorStars() {
+  const cover = document.getElementById('hero-cover');
+  const layer = document.getElementById('hero-cursor-stars');
+  if (!cover || !layer) return;
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
   }
 
-  const colors = ['text-[#FFF7CC]', 'text-white', 'text-[#72E2E6]', 'text-[#DCEEFF]'];
+  const colors = ['text-white', 'text-[#E6F2FF]', 'text-[#FFFDF0]'];
+  let lastSpawnTime = 0;
+  let lastX = -999;
+  let lastY = -999;
 
-  const spawnStar = (originXPercent, originYPercent, tx, ty, delayMs = 0) => {
-    if (layer.childElementCount >= 24) return;
+  const spawnCursorStar = (clientX, clientY) => {
+    if (layer.childElementCount >= 16) return;
+
+    const rect = cover.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
 
     const star = document.createElement('span');
     const color = colors[Math.floor(Math.random() * colors.length)];
-    const roll = Math.random();
-    const isDot = roll < 0.2;
-    const useFivePoint = roll >= 0.55;
-    const size = isDot ? 4 : 13 + Math.floor(Math.random() * 10);
-    const dur = (1.15 + Math.random() * 0.45).toFixed(2);
-    const rot = `${Math.round((Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 75))}deg`;
+    const isMote = Math.random() < 0.58;
+    const size = isMote ? 2 + Math.floor(Math.random() * 2) : 9 + Math.floor(Math.random() * 5);
+    const dur = (0.78 + Math.random() * 0.32).toFixed(2);
+    const driftX = `${Math.round((Math.random() - 0.5) * 16)}px`;
+    const fallY = `${Math.round(14 + Math.random() * 14)}px`;
+    const peakOpacity = isMote ? '0.7' : '0.82';
 
-    star.className = `hero-flying-star ${color} ${isDot ? 'stardust-dot' : 'sticker-star-glow'}`;
-    star.style.left = `${originXPercent}%`;
-    star.style.top = `${originYPercent}%`;
+    star.className = `hero-cursor-star ${color} ${isMote ? 'rounded-full' : 'optical-star-glow'}`;
+    star.style.left = `${x}px`;
+    star.style.top = `${y}px`;
     star.style.width = `${size}px`;
     star.style.height = `${size}px`;
 
-    if (isDot) {
+    if (isMote) {
       star.style.backgroundColor = 'currentColor';
+      star.style.boxShadow = '0 0 6px rgba(255, 255, 255, 0.8)';
     } else {
-      const path = useFivePoint ? DOODLE_STAR_5_PATH : PUFF_SPARKLE_4_PATH;
-      star.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full block"><path d="${path}" /></svg>`;
+      star.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full block"><path d="${HAIRLINE_GLINT_PATH}" /></svg>`;
     }
 
-    star.style.setProperty('--tx', `${Math.round(tx)}px`);
-    star.style.setProperty('--ty', `${Math.round(ty)}px`);
-    star.style.setProperty('--rot', rot);
+    star.style.setProperty('--drift-x', driftX);
+    star.style.setProperty('--fall-y', fallY);
     star.style.setProperty('--dur', `${dur}s`);
-    star.style.setProperty('--delay', `${(delayMs / 1000).toFixed(2)}s`);
-    star.style.setProperty('--end-scale', (0.35 + Math.random() * 0.25).toFixed(2));
+    star.style.setProperty('--peak-opacity', peakOpacity);
 
-    star.addEventListener('animationend', () => {
-      star.remove();
-    }, { once: true });
+    star.addEventListener(
+      'animationend',
+      () => {
+        star.remove();
+      },
+      { once: true }
+    );
 
     layer.appendChild(star);
   };
 
-  const launchPerimeterFlight = () => {
-    const trajectories = [
-      { x: 6, y: 8, tx: -58, ty: -62, delay: 0 },
-      { x: 28, y: 2, tx: -22, ty: -72, delay: 70 },
-      { x: 68, y: 2, tx: 26, ty: -70, delay: 110 },
-      { x: 94, y: 10, tx: 60, ty: -58, delay: 40 },
-      { x: 98, y: 54, tx: 68, ty: -24, delay: 140 },
-      { x: 88, y: 94, tx: 52, ty: 38, delay: 170 },
-      { x: 10, y: 92, tx: -52, ty: 36, delay: 90 },
-      { x: 2, y: 50, tx: -66, ty: -26, delay: 150 },
-    ];
+  const handleMove = (clientX, clientY) => {
+    const now = performance.now();
+    const dist = Math.hypot(clientX - lastX, clientY - lastY);
+    if (now - lastSpawnTime < 75 || dist < 22) return;
 
-    trajectories.forEach((pt) => {
-      const jitterX = (Math.random() - 0.5) * 14;
-      const jitterY = (Math.random() - 0.5) * 14;
-      spawnStar(pt.x, pt.y, pt.tx + jitterX, pt.ty + jitterY, pt.delay);
-    });
+    lastSpawnTime = now;
+    lastX = clientX;
+    lastY = clientY;
+    spawnCursorStar(clientX, clientY);
   };
 
-  let lastMoveTime = 0;
+  cover.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch') return;
+      handleMove(e.clientX, e.clientY);
+    },
+    { passive: true }
+  );
 
-  box.addEventListener('mouseenter', () => {
-    launchPerimeterFlight();
-  });
-
-  box.addEventListener('touchstart', () => {
-    launchPerimeterFlight();
-  }, { passive: true });
-
-  box.addEventListener('mousemove', (e) => {
-    const now = performance.now();
-    if (now - lastMoveTime < 240) return;
-    lastMoveTime = now;
-
-    const rect = box.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    const relX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const relY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    const dirX = (relX - 50) * 1.1 + (Math.random() - 0.5) * 32;
-    const dirY = -42 - Math.random() * 34;
-
-    spawnStar(relX, relY, dirX, dirY, 0);
-  }, { passive: true });
+  cover.addEventListener(
+    'touchmove',
+    (e) => {
+      const touch = e.touches[0];
+      if (touch) handleMove(touch.clientX, touch.clientY);
+    },
+    { passive: true }
+  );
 }
 
 /* ================================================================ */
-/* 2B. HERO COVER INTERACTIVE STICKERS & STACKED CASE STUDY DECK    */
+/* 2B. HERO COVER INTERACTIVE STICKERS                              */
 /* ================================================================ */
-let heroStackOrder = [
-  { id: 'runa-citizen-management', tag: 'LARAVEL 12', shortTitle: 'RUNA — SMART HOUSING' },
-  { id: 'unimate-technofair', tag: 'FIGMA UI/UX', shortTitle: 'UNIMATE — STUDENT HUB' },
-  { id: 'learnify-dicoding', tag: 'FULL-STACK', shortTitle: 'LEARNIFY — AI LEARNING' },
-];
-
-function renderHeroCaseStack() {
-  const container = document.getElementById('hero-case-stack');
-  if (!container) return;
-
-  const allProjects = getAllProjects(currentLang);
-  const trHero = t(currentLang).hero;
-
-  const cards = heroStackOrder
-    .map((meta) => {
-      const proj = allProjects.find((p) => p.id === meta.id);
-      if (!proj) return null;
-      return {
-        id: proj.id,
-        tag: meta.tag,
-        shortTitle: meta.shortTitle,
-        year: proj.year,
-        coverImage: proj.coverImage,
-        title: proj.title,
-      };
-    })
-    .filter(Boolean);
-
-  if (!cards.length) return;
-
-  const [front, mid, back] = cards;
-
-  container.innerHTML = `
-    <div class="relative w-full">
-      ${
-        back
-          ? `<button
-              type="button"
-              data-hero-stack-cycle="true"
-              aria-label="${escapeHtml(trHero.nextPreview)}"
-              class="absolute -top-5 inset-x-4 h-12 rounded-2xl bg-[#1E344B]/35 backdrop-blur-md border border-white/25 px-3 py-2 flex items-center justify-between text-[10px] font-mono text-white/65 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
-            >
-              <span class="truncate">${escapeHtml(back.tag)}</span>
-              <span>${escapeHtml(back.year)}</span>
-            </button>`
-          : ''
-      }
-      ${
-        mid
-          ? `<button
-              type="button"
-              data-hero-stack-cycle="true"
-              aria-label="${escapeHtml(trHero.nextPreview)}"
-              class="absolute -top-2.5 inset-x-2 h-14 rounded-2xl bg-[#1E344B]/45 backdrop-blur-md border border-white/30 px-3 py-2 flex items-center justify-between text-[10px] font-mono text-white/75 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
-            >
-              <span class="truncate">${escapeHtml(mid.tag)} · ${escapeHtml(mid.shortTitle)}</span>
-              <span>${escapeHtml(mid.year)}</span>
-            </button>`
-          : ''
-      }
-      <div class="relative z-10 rounded-2xl bg-[#1C3146]/55 dark:bg-[#0F1C2A]/72 backdrop-blur-xl border border-white/40 dark:border-white/25 p-2.5 shadow-xl shadow-[#0E1A26]/35 flex items-center gap-3 hover:border-[#FFF7CC]/75 transition-all duration-200">
-        <button
-          type="button"
-          data-hero-open-project="${escapeHtml(front.id)}"
-          class="flex items-center gap-3 flex-1 min-w-0 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF7CC] rounded-xl"
-        >
-          <img
-            src="${escapeHtml(front.coverImage)}"
-            alt="${escapeHtml(front.title)}"
-            referrerpolicy="no-referrer"
-            class="w-14 h-14 rounded-xl object-cover object-top border border-white/35 bg-[#2F4860] shrink-0 group-hover:scale-105 transition-transform duration-200"
-          />
-          <div class="min-w-0 flex-1 space-y-0.5">
-            <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-[#DCEEFF]/85">
-              <span class="uppercase tracking-wider truncate">${escapeHtml(front.tag)}</span>
-              <span class="tabular-nums shrink-0">${escapeHtml(front.year)}</span>
-            </div>
-            <p class="font-syne font-bold text-xs text-white truncate tracking-tight">
-              ${escapeHtml(front.shortTitle)}
-            </p>
-            <div class="flex items-center justify-between pt-0.5 text-[11px] font-medium text-[#FFF7CC] group-hover:text-white transition-colors">
-              <span>${escapeHtml(trHero.viewCaseStudy)}</span>
-              <span class="text-sm leading-none transition-transform duration-200 group-hover:translate-x-0.5">›</span>
-            </div>
-          </div>
-        </button>
-      </div>
-    </div>
-  `;
-
-  container.querySelectorAll('[data-hero-open-project]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-hero-open-project');
-      if (id) openCaseStudyModal(id);
-    });
-  });
-
-  container.querySelectorAll('[data-hero-stack-cycle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      heroStackOrder = [...heroStackOrder.slice(1), heroStackOrder[0]];
-      renderHeroCaseStack();
-    });
-  });
-}
-
 function initHeroFilterStickers() {
   document.querySelectorAll('[data-hero-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -611,11 +482,11 @@ function initHeroFilterStickers() {
 function renderMarqueeRibbons() {
   const variantClasses = {
     butter:
-      'bg-[#FFF7CC] text-[#2F4860] border-y border-[#E6D990]',
+      'bg-[#FFF7CC]/75 dark:bg-[#151A24] text-[#2F4860]/85 dark:text-[#FFF7CC]/90 border-y border-[#E6D990]/60 dark:border-[#252D3D]/90',
     ice:
-      'bg-[#DCEEFF] dark:bg-[#1A2837] text-[#2F4860] dark:text-[#DCEEFF] border-y border-[#BDDAF7] dark:border-[#2F4860]',
+      'bg-[#DCEEFF]/45 dark:bg-[#11151E] text-[#2F4860]/75 dark:text-[#DCEEFF]/80 border-y border-[#DCEEFF] dark:border-[#252D3D]/80',
     cobalt:
-      'bg-[#7DA7D9] text-[#2F4860] border-y border-[#5F8EC9]',
+      'bg-[#DCEEFF]/60 dark:bg-[#151A24] text-[#2F4860] dark:text-[#DCEEFF] border-y border-[#BDDAF7]/80 dark:border-[#252D3D]',
     navy:
       'bg-[#2F4860] text-[#FFF7CC] border-y border-[#1F3347]',
   };
@@ -627,10 +498,10 @@ function renderMarqueeRibbons() {
     const cls = variantClasses[variant] || variantClasses.ice;
     const animCls = reverse ? 'animate-marquee-reverse' : 'animate-marquee';
 
-    const unit = `<span class="inline-flex items-center gap-6 px-6 font-syne font-bold text-xs sm:text-sm uppercase tracking-widest whitespace-nowrap">${escapeHtml(text)} <span class="opacity-60">✦</span></span>`;
+    const unit = `<span class="inline-flex items-center gap-6 px-6 font-mono font-semibold text-[11px] uppercase tracking-[0.2em] whitespace-nowrap">${escapeHtml(text)} <span class="opacity-50">✦</span></span>`;
     const track = unit.repeat(6);
 
-    el.className = `marquee-ribbon overflow-hidden py-3 select-none ${cls}`;
+    el.className = `marquee-ribbon overflow-hidden py-2.5 select-none ${cls}`;
     el.innerHTML = `<div class="${animCls}">${track}${track}</div>`;
   });
 }
@@ -648,35 +519,46 @@ function renderSkills() {
   if (starsContainer) {
     starsContainer.innerHTML = `
       <div class="w-full space-y-3">
-        <div class="flex flex-wrap gap-2.5">
+        <div class="flex flex-wrap gap-2">
           ${softwareSkills
             .map(
               (skill, idx) => `
             <button
               type="button"
               data-skill-idx="${idx}"
-              class="software-star-btn group inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border-2 border-[#DCEEFF] dark:border-[#2F4860] bg-white dark:bg-[#203244] hover:border-[#7DA7D9] hover:-translate-y-0.5 transition-all cursor-pointer shadow-2xs"
+              class="software-star-btn group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${
+                idx === 0
+                  ? 'border-[#7DA7D9] bg-[#DCEEFF]/40 dark:bg-[#1F293B]'
+                  : 'border-[#DCEEFF] dark:border-[#252D3D] bg-white/85 dark:bg-[#151A24]/88'
+              } hover:border-[#7DA7D9] transition-all cursor-pointer"
             >
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-[#2F4860]" style="background:${skill.color};">★</span>
-              <span class="font-syne font-bold text-xs text-[#2F4860] dark:text-white">${escapeHtml(skill.name)}</span>
+              <span class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-[#2F4860]" style="background:${skill.color};">★</span>
+              <span class="font-syne font-semibold text-xs text-[#2F4860] dark:text-white">${escapeHtml(skill.name)}</span>
             </button>`
             )
             .join('')}
         </div>
-        <div id="software-skill-detail" class="px-4 py-2.5 rounded-xl bg-[#DCEEFF]/55 dark:bg-[#162331] border border-[#BDDAF7] dark:border-[#2F4860] text-xs font-mono text-[#2F4860] dark:text-[#FFF7CC]">
+        <div id="software-skill-detail" class="px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-[#151A24]/85 backdrop-blur-sm border border-[#DCEEFF] dark:border-[#252D3D]/90 text-xs font-mono text-[#2F4860]/85 dark:text-[#FFF7CC]/90">
           ✦ ${escapeHtml(softwareSkills[0].name)} — ${escapeHtml(softwareSkills[0].usage)}
         </div>
       </div>
     `;
 
     const detailEl = document.getElementById('software-skill-detail');
-    starsContainer.querySelectorAll('.software-star-btn').forEach((btn) => {
+    const buttons = starsContainer.querySelectorAll('.software-star-btn');
+    buttons.forEach((btn) => {
       const showSkill = () => {
         const idx = Number(btn.getAttribute('data-skill-idx'));
         const s = softwareSkills[idx];
         if (s && detailEl) {
           detailEl.textContent = `✦ ${s.name} — ${s.usage}`;
         }
+        buttons.forEach((b) => {
+          b.classList.remove('border-[#7DA7D9]', 'bg-[#DCEEFF]/40', 'dark:bg-[#1F293B]');
+          b.classList.add('border-[#DCEEFF]', 'dark:border-[#252D3D]', 'bg-white/85', 'dark:bg-[#151A24]/88');
+        });
+        btn.classList.remove('border-[#DCEEFF]', 'dark:border-[#252D3D]', 'bg-white/85', 'dark:bg-[#151A24]/88');
+        btn.classList.add('border-[#7DA7D9]', 'bg-[#DCEEFF]/40', 'dark:bg-[#1F293B]');
       };
       btn.addEventListener('mouseenter', showSkill);
       btn.addEventListener('click', showSkill);
@@ -687,12 +569,8 @@ function renderSkills() {
     personalContainer.innerHTML = tr.personalItems
       .map(
         (label, index) => `
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold border ${
-        index % 2 === 0
-          ? 'bg-[#FFF7CC] text-[#2F4860] border-[#E7DB99]'
-          : 'bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] border-[#BDDAF7] dark:border-[#2F4860]'
-      }">
-        <span>✦</span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans-body font-medium border border-[#DCEEFF] dark:border-[#252D3D] bg-white/80 dark:bg-[#151A24]/85 text-[#2F4860]/90 dark:text-[#DCEEFF]/90">
+        <span class="${index % 2 === 0 ? 'text-[#D4B43A] dark:text-[#FFF7CC]' : 'text-[#7DA7D9] dark:text-[#72E2E6]'} text-[11px]">✦</span>
         <span>${escapeHtml(label)}</span>
       </span>`
       )
@@ -732,29 +610,27 @@ function renderCertificates() {
       href="${escapeHtml(cert.url)}"
       target="_blank"
       rel="noopener noreferrer"
-      class="group min-w-[265px] sm:min-w-[295px] max-w-[305px] shrink-0 snap-start rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border-2 border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] dark:hover:border-[#72E2E6] p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between gap-3"
+      class="group min-w-[265px] sm:min-w-[295px] max-w-[305px] shrink-0 snap-start rounded-2xl bg-white/88 dark:bg-[#151A24]/90 backdrop-blur-sm border border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9] dark:hover:border-[#72E2E6]/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#7DA7D9]/10 flex flex-col justify-between gap-4"
     >
       <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-[10px] font-bold text-[#7DA7D9] tracking-wider">${escapeHtml(cert.code)}</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FFF7CC] text-[#2F4860] border border-[#E7DB99]">
-            ${escapeHtml(cert.badge)}
-          </span>
+        <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+          <span class="font-bold text-[#7DA7D9] tracking-wider">${escapeHtml(cert.code)}</span>
+          <span class="text-[#2F4860]/70 dark:text-[#FFF7CC]/85 font-semibold">${escapeHtml(cert.badge)}</span>
         </div>
-        <h3 class="font-syne font-bold text-sm sm:text-base text-[#2F4860] dark:text-white leading-snug group-hover:text-[#7DA7D9] transition-colors">
+        <h3 class="font-syne font-bold text-sm sm:text-[15px] text-[#2F4860] dark:text-white leading-snug group-hover:text-[#7DA7D9] transition-colors">
           ${escapeHtml(cert.title)}
         </h3>
         <p class="text-xs font-sans-body text-[#2F4860]/80 dark:text-[#DCEEFF]/80 font-medium">
           ${escapeHtml(cert.issuer)}
         </p>
-        <p class="text-[11px] font-mono text-[#2F4860]/60 dark:text-[#DCEEFF]/60 leading-snug">
+        <p class="text-[11px] font-mono text-[#2F4860]/55 dark:text-[#DCEEFF]/55 leading-snug">
           ${escapeHtml(cert.meta)}
         </p>
       </div>
 
-      <div class="pt-2.5 border-t border-[#DCEEFF] dark:border-[#2F4860] flex items-center justify-between text-xs font-mono font-bold text-[#2F4860] dark:text-[#FFF7CC] group-hover:text-[#7DA7D9]">
+      <div class="pt-3 border-t border-[#DCEEFF]/80 dark:border-[#252D3D]/80 flex items-center justify-between text-xs font-mono font-semibold text-[#2F4860]/85 dark:text-[#FFF7CC] group-hover:text-[#7DA7D9]">
         <span>${escapeHtml(cert.ctaLabel)}</span>
-        <span>↗</span>
+        <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
       </div>
     </a>`
     )
@@ -765,80 +641,111 @@ function renderCertificates() {
 /* 5. UI DESIGN & WEB DEV PROJECT CARDS                             */
 /* ================================================================ */
 function renderProjectCard(project) {
-  const visibleTools = project.tools.slice(0, 4);
+  const visibleTools = project.tools.slice(0, 3);
   const extraCount = project.tools.length - visibleTools.length;
   const pui = t(currentLang).projectUi;
+  const toolsLine = visibleTools.join(' · ') + (extraCount > 0 ? ` · +${extraCount}` : '');
+  const hasProcess = Boolean(project.designProcess && project.designProcess.stages && project.designProcess.stages.length);
 
   return `
-  <article class="reveal-on-scroll group bg-white dark:bg-[#1A2837] rounded-3xl border-2 border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] dark:hover:border-[#72E2E6] overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#7DA7D9]/15 transition-all duration-300 flex flex-col justify-between">
-    <div>
+  <article class="reveal-on-scroll group bg-white/95 dark:bg-[#151A24]/95 rounded-[26px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#9CC0E6] dark:hover:border-[#72E2E6]/45 shadow-[0_10px_30px_-20px_rgba(47,72,96,0.16)] hover:shadow-[0_24px_52px_-24px_rgba(47,72,96,0.24)] dark:shadow-[0_14px_34px_-22px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_24px_54px_-22px_rgba(0,0,0,0.72)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+    <!-- Gallery-Framed Artwork Stage -->
+    <div class="p-3 sm:p-3.5 pb-0">
       <button
         type="button"
         data-open-project="${escapeHtml(project.id)}"
-        class="relative block w-full aspect-[16/10] bg-[#DCEEFF]/40 dark:bg-[#162331] overflow-hidden cursor-pointer text-left"
+        class="relative block w-full rounded-[18px] bg-[#EEF5FD]/80 dark:bg-[#0F141F] p-2.5 sm:p-3 ring-1 ring-[#DCEEFF]/75 dark:ring-[#202838] overflow-hidden cursor-pointer text-left"
       >
-        <img
-          src="${escapeHtml(project.coverImage)}"
-          alt="${escapeHtml(project.title)}"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#2F4860]/60 via-transparent to-transparent opacity-80"></div>
-        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#162331]/95 text-[#2F4860] dark:text-[#FFF7CC] text-[10px] font-mono font-bold border border-[#DCEEFF] dark:border-[#2F4860] shadow-xs">
-            ${escapeHtml(project.categoryLabel)}
-          </span>
-          <span class="px-2.5 py-1 rounded-full bg-[#2F4860] text-[#FFF7CC] text-[10px] font-mono font-bold shadow-xs">
-            ${escapeHtml(project.year)}
-          </span>
+        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-white dark:bg-[#151A24] shadow-[0_10px_24px_-14px_rgba(47,72,96,0.22)] dark:shadow-none">
+          <img
+            src="${escapeHtml(project.coverImage)}"
+            alt="${escapeHtml(project.title)}"
+            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+            loading="lazy"
+          />
         </div>
       </button>
-
-      <div class="p-6 sm:p-7 space-y-4">
-        <div class="space-y-1.5">
-          <h3 class="font-syne font-extrabold text-xl sm:text-2xl text-[#2F4860] dark:text-white leading-tight group-hover:text-[#7DA7D9] transition-colors">
-            ${escapeHtml(project.title)}
-          </h3>
-          <p class="font-fraunces italic text-xs sm:text-sm text-[#7DA7D9] dark:text-[#FFF7CC]">
-            ${escapeHtml(project.subtitle)}
-          </p>
-        </div>
-
-        <p class="text-xs sm:text-sm text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed font-sans-body line-clamp-3">
-          ${escapeHtml(project.summary)}
-        </p>
-
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          ${visibleTools
-            .map(
-              (tool) => `
-            <span class="px-2.5 py-0.5 rounded-full bg-[#DCEEFF]/60 dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] text-[11px] font-mono font-semibold border border-[#BDDAF7]/60 dark:border-[#2F4860]">
-              ${escapeHtml(tool)}
-            </span>`
-            )
-            .join('')}
-          ${
-            extraCount > 0
-              ? `<span class="px-2.5 py-0.5 rounded-full bg-[#FFF7CC] text-[#2F4860] text-[11px] font-mono font-bold border border-[#E7DB99]">+${extraCount}</span>`
-              : ''
-          }
-        </div>
-      </div>
     </div>
 
-    <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-[#DCEEFF] dark:border-[#2F4860] flex items-center justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[10px] font-mono uppercase text-[#7DA7D9] font-bold">${escapeHtml(pui.roleLabel)}</p>
-        <p class="text-xs font-semibold text-[#2F4860] dark:text-white truncate">${escapeHtml(project.role)}</p>
+    <!-- Clean Editorial Body -->
+    <div class="px-5 sm:px-6 pt-5 pb-4 flex-1 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3 text-[11px] font-mono">
+        <span class="text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide truncate">
+          ${escapeHtml(project.categoryLabel)}
+        </span>
+        <span class="shrink-0 text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
+          ${escapeHtml(project.year)}
+        </span>
       </div>
+
       <button
         type="button"
         data-open-project="${escapeHtml(project.id)}"
-        class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2F4860] hover:bg-[#7DA7D9] text-[#FFF7CC] hover:text-[#2F4860] dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF] font-syne font-bold text-xs transition-all cursor-pointer active:scale-95"
+        class="text-left cursor-pointer"
       >
-        <span>${escapeHtml(pui.caseStudyCta)}</span>
-        <span>→</span>
+        <h3 class="font-syne font-bold ${hasProcess ? 'text-xl sm:text-[22px]' : 'text-lg sm:text-[19px]'} tracking-tight text-[#2F4860] dark:text-white leading-snug group-hover:text-[#5C8DC2] dark:group-hover:text-[#FFF7CC] transition-colors">
+          ${escapeHtml(project.title)}
+        </h3>
       </button>
+
+      <p class="text-[13px] sm:text-sm text-[#2F4860]/72 dark:text-[#DCEEFF]/75 leading-relaxed font-sans-body line-clamp-2">
+        ${escapeHtml(project.summary)}
+      </p>
+
+      ${
+        hasProcess
+          ? `<div class="pt-3 mt-auto border-t border-[#EAF2FC] dark:border-[#202838] space-y-2">
+              <p class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7DA7D9] dark:text-[#FFF7CC]/75">
+                ${escapeHtml(pui.processLabel)}
+              </p>
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] font-mono">
+                ${project.designProcess.stages
+                  .map(
+                    (st, idx) => `
+                  <button
+                    type="button"
+                    data-open-project="${escapeHtml(project.id)}"
+                    data-open-stage="${idx}"
+                    class="inline-flex items-center gap-1 text-[#2F4860]/80 dark:text-[#DCEEFF]/85 hover:text-[#2F4860] dark:hover:text-[#FFF7CC] hover:underline underline-offset-4 decoration-[#7DA7D9] dark:decoration-[#72E2E6] transition-colors cursor-pointer"
+                  >
+                    <span class="text-[#7DA7D9] dark:text-[#72E2E6] font-semibold tabular-nums">${escapeHtml(st.number)}</span>
+                    <span>${escapeHtml(st.shortTitle)}</span>
+                  </button>${idx < project.designProcess.stages.length - 1 ? '<span class="text-[#2F4860]/25 dark:text-[#DCEEFF]/25 select-none">›</span>' : ''}`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : `<p class="text-[11px] font-mono text-[#2F4860]/50 dark:text-[#DCEEFF]/50 pt-2 mt-auto truncate">
+              ${escapeHtml(toolsLine)}
+            </p>`
+      }
+    </div>
+
+    <!-- Grounded Minimal Footer -->
+    <div class="px-5 sm:px-6 pb-5 pt-3.5 border-t border-[#EAF2FC] dark:border-[#202838] flex items-center justify-between gap-3">
+      <p class="text-xs text-[#2F4860]/58 dark:text-[#DCEEFF]/58 truncate">
+        ${escapeHtml(project.role)}
+      </p>
+      <div class="shrink-0 flex items-center gap-3.5">
+        ${
+          project.liveUrl
+            ? `<a
+                href="${escapeHtml(project.liveUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-mono font-medium text-[#6A96C8] dark:text-[#72E2E6]/90 hover:text-[#2F4860] dark:hover:text-white transition-colors"
+              >Live ↗</a>`
+            : ''
+        }
+        <button
+          type="button"
+          data-open-project="${escapeHtml(project.id)}"
+          class="inline-flex items-center gap-1.5 text-xs font-syne font-bold text-[#2F4860] dark:text-[#FFF7CC] hover:text-[#5C8DC2] dark:hover:text-[#72E2E6] transition-colors cursor-pointer"
+        >
+          <span>${escapeHtml(hasProcess ? pui.processCta : pui.caseStudyCta)}</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+        </button>
+      </div>
     </div>
   </article>`;
 }
@@ -857,7 +764,9 @@ function renderProjects() {
   document.querySelectorAll('[data-open-project]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-open-project');
-      if (id) openCaseStudyModal(id);
+      const stageAttr = btn.getAttribute('data-open-stage');
+      const stageIdx = stageAttr !== null ? Number(stageAttr) : null;
+      if (id) openCaseStudyModal(id, Number.isFinite(stageIdx) ? stageIdx : null);
     });
   });
 }
@@ -867,6 +776,8 @@ function renderProjects() {
 /* ================================================================ */
 let activeProjectIndex = -1;
 let activeGalleryIdx = 0;
+let activeProcessStageIdx = 0;
+let processViewMode = 'step';
 
 function closeCaseStudyModal() {
   const modal = document.getElementById('case-study-modal');
@@ -878,13 +789,333 @@ function closeCaseStudyModal() {
   document.body.style.overflow = '';
 }
 
-function openCaseStudyModal(projectId) {
+function openCaseStudyModal(projectId, initialStageIdx = null) {
   const projects = getAllProjects(currentLang);
   const index = projects.findIndex((p) => p.id === projectId);
   if (index === -1) return;
   activeProjectIndex = index;
   activeGalleryIdx = 0;
+  activeProcessStageIdx = initialStageIdx !== null ? initialStageIdx : 0;
+  processViewMode = 'step';
   renderCaseStudyModal();
+
+  if (initialStageIdx !== null) {
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById('cs-ux-process');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+}
+
+function renderDesignProcessStageBody(stage, project, pui) {
+  let bodyMarkup = '';
+
+  if (stage.id === 'research') {
+    bodyMarkup = `
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processInsightsLabel)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${stage.insights
+              .map(
+                (ins, i) => `
+              <div class="p-4 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] space-y-1.5">
+                <p class="text-[11px] font-mono font-bold text-[#7DA7D9] tabular-nums">0${i + 1}</p>
+                <h4 class="font-syne font-bold text-sm text-[#2F4860] dark:text-white leading-snug">${escapeHtml(ins.title)}</h4>
+                <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed">${escapeHtml(ins.desc)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        ${
+          stage.persona
+            ? `<div class="p-5 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#DCEEFF]/80 dark:border-[#252D3D]">
+                  <div>
+                    <p class="text-[10px] font-mono uppercase tracking-wider text-[#7DA7D9]">${escapeHtml(pui.processPersonaLabel)}</p>
+                    <h4 class="font-syne font-bold text-base text-[#2F4860] dark:text-white mt-0.5">${escapeHtml(stage.persona.name)}</h4>
+                  </div>
+                  <p class="text-xs font-fraunces italic text-[#2F4860]/70 dark:text-[#FFF7CC]/85">${escapeHtml(stage.persona.context)}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div class="space-y-2">
+                    <p class="text-[11px] font-mono font-semibold text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(pui.processPersonaGoals)}</p>
+                    <ul class="space-y-1.5 text-xs text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
+                      ${stage.persona.goals
+                        .map((g) => `<li class="flex items-start gap-2"><span class="text-[#7DA7D9] font-bold">✓</span><span>${escapeHtml(g)}</span></li>`)
+                        .join('')}
+                    </ul>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-[11px] font-mono font-semibold text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(pui.processPersonaFrustrations)}</p>
+                    <ul class="space-y-1.5 text-xs text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
+                      ${stage.persona.frustrations
+                        .map((f) => `<li class="flex items-start gap-2"><span class="text-[#7DA7D9] font-bold">–</span><span>${escapeHtml(f)}</span></li>`)
+                        .join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>`
+            : ''
+        }
+      </div>`;
+  } else if (stage.id === 'define') {
+    bodyMarkup = `
+      <div class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-xl bg-[#FFF7CC]/55 dark:bg-[#1B212E] border border-[#E7DB99]/90 dark:border-[#252D3D] space-y-1.5">
+          <p class="text-[10px] font-mono uppercase tracking-wider font-bold text-[#2F4860]/75 dark:text-[#FFF7CC]">${escapeHtml(pui.processHmwLabel)}</p>
+          <p class="font-fraunces italic text-base sm:text-lg text-[#2F4860] dark:text-white leading-relaxed">
+            &ldquo;${escapeHtml(stage.hmw)}&rdquo;
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processMappingLabel)}</p>
+          <div class="divide-y divide-[#DCEEFF]/80 dark:divide-[#252D3D] rounded-xl border border-[#DCEEFF] dark:border-[#252D3D] overflow-hidden bg-[#FAFCFF] dark:bg-[#1B212E]">
+            <div class="hidden sm:grid sm:grid-cols-2 gap-4 px-4 py-2.5 bg-[#DCEEFF]/30 dark:bg-[#151A24] text-[10px] font-mono uppercase tracking-wider text-[#2F4860]/70 dark:text-[#DCEEFF]/70 font-bold">
+              <span>${escapeHtml(pui.processPainCol)}</span>
+              <span>${escapeHtml(pui.processGoalCol)}</span>
+            </div>
+            ${stage.mappings
+              .map(
+                (m) => `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 p-4 text-xs">
+                <p class="text-[#2F4860]/80 dark:text-[#DCEEFF]/80 leading-relaxed"><span class="sm:hidden font-mono font-bold text-[#7DA7D9]">${escapeHtml(pui.processPainCol)}: </span>${escapeHtml(m.pain)}</p>
+                <p class="text-[#2F4860] dark:text-white font-medium leading-relaxed"><span class="text-[#7DA7D9] font-bold mr-1">→</span>${escapeHtml(m.goal)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>`;
+  } else if (stage.id === 'ia-flow') {
+    bodyMarkup = `
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processIaLabel)}</p>
+          <div class="p-4 sm:p-5 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
+            <div class="flex justify-center">
+              <div class="px-4 py-2 rounded-lg bg-[#2F4860] text-[#FFF7CC] dark:bg-[#FFF7CC] dark:text-[#2F4860] font-syne font-bold text-xs tracking-wide">
+                ${escapeHtml(stage.iaRoot)}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              ${stage.iaBranches
+                .map(
+                  (br, i) => `
+                <div class="p-3 rounded-lg bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-2">
+                  <div class="flex items-center justify-between gap-1 pb-1.5 border-b border-[#DCEEFF]/70 dark:border-[#252D3D]">
+                    <span class="font-syne font-bold text-xs text-[#2F4860] dark:text-white">${escapeHtml(br.name)}</span>
+                    <span class="text-[10px] font-mono text-[#7DA7D9] tabular-nums">0${i + 1}</span>
+                  </div>
+                  <ul class="space-y-1 text-[11px] text-[#2F4860]/75 dark:text-[#DCEEFF]/80">
+                    ${br.items.map((it) => `<li>· ${escapeHtml(it)}</li>`).join('')}
+                  </ul>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processFlowLabel)} · ${escapeHtml(stage.flowTitle)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            ${stage.userFlow
+              .map(
+                (step, i) => `
+              <div class="relative p-3.5 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] flex flex-col justify-between gap-1.5">
+                <div class="flex items-center justify-between text-[10px] font-mono text-[#7DA7D9] font-bold tabular-nums">
+                  <span>STEP 0${i + 1}</span>
+                  ${i < stage.userFlow.length - 1 ? '<span aria-hidden="true">→</span>' : '<span aria-hidden="true">✓</span>'}
+                </div>
+                <p class="text-xs font-medium text-[#2F4860] dark:text-white leading-snug">${escapeHtml(step)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>`;
+  } else {
+    bodyMarkup = `
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processFinalVisualsLabel)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${stage.visualDecisions
+              .map(
+                (vd, i) => `
+              <div class="p-4 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] space-y-1.5">
+                <p class="text-[11px] font-mono font-bold text-[#7DA7D9] tabular-nums">0${i + 1}</p>
+                <h4 class="font-syne font-bold text-sm text-[#2F4860] dark:text-white leading-snug">${escapeHtml(vd.title)}</h4>
+                <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed">${escapeHtml(vd.desc)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#FAFCFF] dark:bg-[#1B212E] border border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">${escapeHtml(pui.processValidationLabel)}</p>
+            ${
+              project.figmaEmbedUrl
+                ? `<a href="#cs-figma-embed" class="text-xs font-mono font-bold text-[#2F4860] dark:text-[#FFF7CC] hover:text-[#7DA7D9] transition-colors">${escapeHtml(pui.processJumpFigma)}</a>`
+                : ''
+            }
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
+            ${stage.takeaways
+              .map((tk) => `<li class="flex items-start gap-2.5"><span class="text-[#7DA7D9] font-bold">✦</span><span class="leading-relaxed">${escapeHtml(tk)}</span></li>`)
+              .join('')}
+          </ul>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="space-y-5">
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-mono text-[#7DA7D9] dark:text-[#FFF7CC]/85">
+          ${escapeHtml(pui.processMethodLabel)}: ${escapeHtml(stage.method)}
+        </p>
+        <h3 class="font-syne font-extrabold text-xl sm:text-2xl text-[#2F4860] dark:text-white">
+          <span class="font-mono text-[#7DA7D9] mr-1.5 tabular-nums">${escapeHtml(stage.number)}.</span>${escapeHtml(stage.title)}
+        </h3>
+        <p class="text-sm text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed max-w-3xl">
+          ${escapeHtml(stage.summary)}
+        </p>
+      </div>
+      ${bodyMarkup}
+    </div>`;
+}
+
+function renderDesignProcessSection(project, pui) {
+  const process = project.designProcess;
+  if (!process || !process.stages || !process.stages.length) return '';
+
+  const stages = process.stages;
+  const safeIdx = Math.max(0, Math.min(activeProcessStageIdx, stages.length - 1));
+  const currentStage = stages[safeIdx];
+
+  return `
+    <section id="cs-ux-process" class="scroll-mt-20 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-6">
+      <!-- Process Header + Mode Switcher -->
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#DCEEFF]/80 dark:border-[#252D3D]">
+        <div class="space-y-1">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#7DA7D9] dark:text-[#FFF7CC]/85">
+            ${escapeHtml(pui.processKicker)} · ${escapeHtml(process.methodology)}
+          </p>
+          <h2 class="font-syne font-extrabold text-2xl sm:text-3xl text-[#2F4860] dark:text-white tracking-tight">
+            ${escapeHtml(pui.processHeading)}
+          </h2>
+        </div>
+
+        <div class="inline-flex items-center p-1 rounded-lg bg-[#FAFCFF] dark:bg-[#11151E] border border-[#DCEEFF] dark:border-[#252D3D]">
+          <button
+            type="button"
+            data-process-mode="step"
+            class="px-3 py-1.5 rounded-md text-xs font-syne font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              processViewMode === 'step'
+                ? 'bg-[#2F4860] text-[#FFF7CC] dark:bg-[#FFF7CC] dark:text-[#2F4860]'
+                : 'text-[#2F4860]/70 dark:text-[#DCEEFF]/70 hover:text-[#2F4860] dark:hover:text-white'
+            }"
+          >
+            ${escapeHtml(pui.processModeStep)}
+          </button>
+          <button
+            type="button"
+            data-process-mode="all"
+            class="px-3 py-1.5 rounded-md text-xs font-syne font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              processViewMode === 'all'
+                ? 'bg-[#2F4860] text-[#FFF7CC] dark:bg-[#FFF7CC] dark:text-[#2F4860]'
+                : 'text-[#2F4860]/70 dark:text-[#DCEEFF]/70 hover:text-[#2F4860] dark:hover:text-white'
+            }"
+          >
+            ${escapeHtml(pui.processModeAll)}
+          </button>
+        </div>
+      </div>
+
+      ${
+        processViewMode === 'step'
+          ? `<!-- Interactive 4-Stage Horizontal Selector -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${stages
+                .map(
+                  (st, i) => `
+                <button
+                  type="button"
+                  data-process-stage="${i}"
+                  class="text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                    i === safeIdx
+                      ? 'bg-[#2F4860] text-white border-[#2F4860] dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:border-[#FFF7CC] shadow-xs'
+                      : 'bg-[#FAFCFF] dark:bg-[#1B212E] text-[#2F4860] dark:text-[#DCEEFF] border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9]'
+                  }"
+                >
+                  <p class="text-[10px] font-mono font-bold tabular-nums ${
+                    i === safeIdx ? 'text-[#FFF7CC] dark:text-[#2F4860]/75' : 'text-[#7DA7D9]'
+                  }">
+                    ${escapeHtml(st.number)}
+                  </p>
+                  <p class="font-syne font-bold text-xs sm:text-sm truncate mt-0.5">
+                    ${escapeHtml(st.shortTitle)}
+                  </p>
+                </button>`
+                )
+                .join('')}
+            </div>
+
+            <!-- Active Stage Detail Panel -->
+            <div class="pt-2">
+              ${renderDesignProcessStageBody(currentStage, project, pui)}
+            </div>
+
+            <!-- Prev / Next Stage Navigation -->
+            <div class="pt-5 border-t border-[#DCEEFF]/80 dark:border-[#252D3D] flex items-center justify-between gap-3">
+              <button
+                type="button"
+                id="cs-stage-prev"
+                ${safeIdx === 0 ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-lg border border-[#DCEEFF] dark:border-[#252D3D] text-xs font-syne font-bold transition-colors whitespace-nowrap ${
+                  safeIdx === 0
+                    ? 'opacity-40 cursor-not-allowed text-[#2F4860]/50 dark:text-[#DCEEFF]/40'
+                    : 'cursor-pointer text-[#2F4860] dark:text-[#DCEEFF] hover:border-[#7DA7D9] hover:bg-[#FAFCFF] dark:hover:bg-[#1B212E]'
+                }"
+              >
+                ${escapeHtml(pui.processPrevStage)}
+              </button>
+              <span class="text-xs font-mono text-[#2F4860]/60 dark:text-[#DCEEFF]/60 tabular-nums">
+                ${safeIdx + 1} / ${stages.length}
+              </span>
+              <button
+                type="button"
+                id="cs-stage-next"
+                ${safeIdx === stages.length - 1 ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-lg text-xs font-syne font-bold transition-colors whitespace-nowrap ${
+                  safeIdx === stages.length - 1
+                    ? 'opacity-40 cursor-not-allowed bg-[#DCEEFF]/50 text-[#2F4860]/50 dark:bg-[#1B212E] dark:text-[#DCEEFF]/40'
+                    : 'cursor-pointer bg-[#2F4860] text-[#FFF7CC] hover:bg-[#7DA7D9] hover:text-[#2F4860] dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF]'
+                }"
+              >
+                ${escapeHtml(pui.processNextStage)}
+              </button>
+            </div>`
+          : `<!-- All Stages Full Editorial Walkthrough -->
+            <div class="space-y-10 divide-y divide-[#DCEEFF]/80 dark:divide-[#252D3D]">
+              ${stages
+                .map(
+                  (st, i) => `
+                <div class="${i > 0 ? 'pt-10' : ''}">
+                  ${renderDesignProcessStageBody(st, project, pui)}
+                </div>`
+                )
+                .join('')}
+            </div>`
+      }
+    </section>`;
 }
 
 function renderCaseStudyModal() {
@@ -905,19 +1136,19 @@ function renderCaseStudyModal() {
 
   modal.innerHTML = `
     <!-- Sticky Top Header Bar -->
-    <div class="sticky top-0 z-30 bg-[#FAFCFF]/95 dark:bg-[#111A24]/95 backdrop-blur-md border-b border-[#DCEEFF] dark:border-[#2F4860] px-4 sm:px-8 py-3.5">
+    <div class="sticky top-0 z-30 bg-[#FAFCFF]/95 dark:bg-[#0D1017]/90 backdrop-blur-md border-b border-[#DCEEFF] dark:border-[#252D3D] px-4 sm:px-8 py-3.5">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
-        <button id="cs-back-top" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCEEFF]/70 dark:bg-[#203244] hover:bg-[#7DA7D9] text-[#2F4860] dark:text-white hover:text-[#2F4860] text-xs font-syne font-bold transition-colors cursor-pointer">
+        <button id="cs-back-top" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCEEFF]/70 dark:bg-[#1D2432] hover:bg-[#7DA7D9] text-[#2F4860] dark:text-white hover:text-[#2F4860] text-xs font-syne font-bold transition-colors cursor-pointer">
           <span>←</span>
           <span>${escapeHtml(pui.backBtn)}</span>
         </button>
 
         <div class="flex items-center gap-2">
-          <button id="cs-prev-top" type="button" aria-label="Previous Project" class="w-8 h-8 rounded-full border border-[#BDDAF7] dark:border-[#2F4860] hover:bg-[#DCEEFF] dark:hover:bg-[#203244] flex items-center justify-center text-sm font-bold cursor-pointer">‹</button>
-          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFF7CC] text-[#2F4860] border border-[#E7DB99]">
+          <button id="cs-prev-top" type="button" aria-label="Previous Project" class="w-8 h-8 rounded-full border border-[#BDDAF7] dark:border-[#252D3D] hover:bg-[#DCEEFF] dark:hover:bg-[#1D2432] flex items-center justify-center text-sm font-bold cursor-pointer">‹</button>
+          <span class="font-mono text-xs font-semibold text-[#2F4860] dark:text-[#DCEEFF] px-2 tabular-nums">
             ${activeProjectIndex + 1} / ${total}
           </span>
-          <button id="cs-next-top" type="button" aria-label="Next Project" class="w-8 h-8 rounded-full border border-[#BDDAF7] dark:border-[#2F4860] hover:bg-[#DCEEFF] dark:hover:bg-[#203244] flex items-center justify-center text-sm font-bold cursor-pointer">›</button>
+          <button id="cs-next-top" type="button" aria-label="Next Project" class="w-8 h-8 rounded-full border border-[#BDDAF7] dark:border-[#252D3D] hover:bg-[#DCEEFF] dark:hover:bg-[#1D2432] flex items-center justify-center text-sm font-bold cursor-pointer">›</button>
           <button id="cs-close-top" type="button" aria-label="Close Case Study" class="ml-1 w-8 h-8 rounded-full bg-[#2F4860] text-[#FFF7CC] hover:bg-[#7DA7D9] hover:text-[#2F4860] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
         </div>
       </div>
@@ -927,22 +1158,14 @@ function renderCaseStudyModal() {
     <div class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-8 sm:py-12 space-y-10 flex-1">
       <!-- Header Info -->
       <div class="space-y-4">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-full bg-[#2F4860] text-[#FFF7CC] font-mono text-xs font-bold">
-            ${escapeHtml(project.categoryLabel)}
-          </span>
-          <span class="px-3 py-1 rounded-full bg-[#FFF7CC] text-[#2F4860] font-mono text-xs font-bold border border-[#E7DB99]">
-            ${escapeHtml(project.year)}
-          </span>
-          <span class="px-3 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] font-mono text-xs font-semibold">
-            ${escapeHtml(project.client)}
-          </span>
-        </div>
+        <p class="text-xs font-mono text-[#7DA7D9] dark:text-[#FFF7CC]/85 tracking-wide">
+          ${escapeHtml(project.categoryLabel)} · ${escapeHtml(project.year)} · ${escapeHtml(project.client)}
+        </p>
 
         <h1 class="font-syne font-extrabold text-3xl sm:text-5xl text-[#2F4860] dark:text-white tracking-tight leading-tight">
           ${escapeHtml(project.title)}
         </h1>
-        <p class="font-fraunces italic text-base sm:text-xl text-[#7DA7D9] dark:text-[#FFF7CC]">
+        <p class="font-fraunces italic text-base sm:text-xl text-[#7DA7D9] dark:text-[#FFF7CC]/90">
           ${escapeHtml(project.subtitle)}
         </p>
 
@@ -957,14 +1180,14 @@ function renderCaseStudyModal() {
           }
           ${
             project.figmaShareUrl
-              ? `<a href="${escapeHtml(project.figmaShareUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7DA7D9] hover:bg-[#2F4860] text-[#2F4860] hover:text-[#FFF7CC] font-syne font-bold text-xs uppercase tracking-wider shadow-sm transition-all">
+              ? `<a href="${escapeHtml(project.figmaShareUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F4860] hover:bg-[#7DA7D9] text-[#FFF7CC] hover:text-[#2F4860] dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF] font-syne font-bold text-xs uppercase tracking-wider shadow-sm transition-all">
                   <span>${escapeHtml(pui.openFigma)}</span><span>↗</span>
                 </a>`
               : ''
           }
           ${
             project.githubUrl
-              ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#203244] border-2 border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] text-[#2F4860] dark:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all">
+              ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9] text-[#2F4860] dark:text-white font-syne font-bold text-xs uppercase tracking-wider transition-all">
                   <span>${escapeHtml(pui.githubRepo)}</span><span>↗</span>
                 </a>`
               : ''
@@ -979,9 +1202,9 @@ function renderCaseStudyModal() {
               ${project.stats
                 .map(
                   (st) => `
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860]">
+                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D]">
                   <p class="text-[11px] font-mono uppercase text-[#7DA7D9] font-bold">${escapeHtml(st.label)}</p>
-                  <p class="font-syne font-extrabold text-xl text-[#2F4860] dark:text-white mt-1">${escapeHtml(st.value)}</p>
+                  <p class="font-syne font-extrabold text-xl text-[#2F4860] dark:text-white mt-1 tabular-nums">${escapeHtml(st.value)}</p>
                 </div>`
                 )
                 .join('')}
@@ -991,7 +1214,7 @@ function renderCaseStudyModal() {
 
       <!-- Visual Preview + Gallery Switcher -->
       <div class="space-y-4">
-        <div class="rounded-3xl overflow-hidden border-2 border-[#DCEEFF] dark:border-[#2F4860] bg-white dark:bg-[#1A2837] shadow-lg">
+        <div class="rounded-2xl overflow-hidden border border-[#DCEEFF] dark:border-[#252D3D] bg-white dark:bg-[#151A24] shadow-sm">
           <img id="cs-main-img" src="${escapeHtml(currentImg)}" alt="${escapeHtml(project.title)}" class="w-full max-h-[520px] object-cover object-top" />
         </div>
         ${
@@ -1003,16 +1226,16 @@ function renderCaseStudyModal() {
                   <button
                     type="button"
                     data-gallery-idx="${i}"
-                    class="cs-thumb-btn group relative rounded-xl overflow-hidden border-2 ${
+                    class="cs-thumb-btn group relative rounded-xl overflow-hidden border ${
                       i === activeGalleryIdx
                         ? 'border-[#7DA7D9] ring-2 ring-[#7DA7D9]/40'
-                        : 'border-[#DCEEFF] dark:border-[#2F4860] opacity-75 hover:opacity-100'
+                        : 'border-[#DCEEFF] dark:border-[#252D3D] opacity-75 hover:opacity-100'
                     } cursor-pointer transition-all"
                   >
                     <img src="${escapeHtml(img)}" alt="Preview ${i + 1}" class="w-24 h-16 object-cover" />
                     ${
                       project.galleryLabels && project.galleryLabels[i]
-                        ? `<span class="block px-2 py-1 text-[10px] font-mono font-semibold bg-white dark:bg-[#1A2837] text-[#2F4860] dark:text-[#DCEEFF] truncate max-w-[110px]">${escapeHtml(project.galleryLabels[i])}</span>`
+                        ? `<span class="block px-2 py-1 text-[10px] font-mono font-semibold bg-white dark:bg-[#151A24] text-[#2F4860] dark:text-[#DCEEFF] truncate max-w-[110px]">${escapeHtml(project.galleryLabels[i])}</span>`
                         : ''
                     }
                   </button>`
@@ -1026,11 +1249,11 @@ function renderCaseStudyModal() {
       <!-- Demo Credentials (RUNA) -->
       ${
         project.demoCredentials
-          ? `<div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/70 dark:bg-[#1A2837] border-2 border-[#E7DB99] dark:border-[#72E2E6]/40 space-y-4">
+          ? `<div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/70 dark:bg-[#151A24] border border-[#E7DB99] dark:border-[#72E2E6]/40 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p class="font-mono text-xs font-bold uppercase text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(pui.demoTitle)}</p>
-                  <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/80">${escapeHtml(pui.demoPasswordDesc)} <code class="px-2 py-0.5 rounded bg-white dark:bg-[#203244] font-mono font-bold">${escapeHtml(project.demoCredentials.password)}</code></p>
+                  <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/80">${escapeHtml(pui.demoPasswordDesc)} <code class="px-2 py-0.5 rounded bg-white dark:bg-[#1D2432] font-mono font-bold">${escapeHtml(project.demoCredentials.password)}</code></p>
                 </div>
                 <button type="button" data-copy-cred="${escapeHtml(project.demoCredentials.password)}" class="copy-cred-btn px-3 py-1.5 rounded-full bg-[#2F4860] text-[#FFF7CC] text-xs font-mono font-bold cursor-pointer hover:bg-[#7DA7D9] hover:text-[#2F4860]">${escapeHtml(pui.copyPassword)}</button>
               </div>
@@ -1038,12 +1261,12 @@ function renderCaseStudyModal() {
                 ${project.demoCredentials.accounts
                   .map(
                     (acc) => `
-                  <div class="p-3.5 rounded-xl bg-white dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] flex items-center justify-between gap-3">
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <span class="text-[10px] font-mono font-bold uppercase text-[#7DA7D9]">${escapeHtml(acc.role)} · ${escapeHtml(acc.badge)}</span>
                       <p class="font-mono text-xs font-bold text-[#2F4860] dark:text-white truncate">${escapeHtml(acc.email)}</p>
                     </div>
-                    <button type="button" data-copy-cred="${escapeHtml(acc.email)}" class="copy-cred-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#DCEEFF] dark:bg-[#162331] text-[#2F4860] dark:text-[#FFF7CC] text-[11px] font-mono font-bold cursor-pointer hover:bg-[#7DA7D9] hover:text-[#2F4860]">${escapeHtml(pui.copyBtn)}</button>
+                    <button type="button" data-copy-cred="${escapeHtml(acc.email)}" class="copy-cred-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#DCEEFF] dark:bg-[#151A24] text-[#2F4860] dark:text-[#FFF7CC] text-[11px] font-mono font-bold cursor-pointer hover:bg-[#7DA7D9] hover:text-[#2F4860]">${escapeHtml(pui.copyBtn)}</button>
                   </div>`
                   )
                   .join('')}
@@ -1054,26 +1277,29 @@ function renderCaseStudyModal() {
 
       <!-- Overview, Challenge & Solution -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="md:col-span-3 p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2">
+        <div class="md:col-span-3 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-2">
           <h2 class="font-syne font-bold text-lg sm:text-xl text-[#2F4860] dark:text-white">${escapeHtml(pui.overview)}</h2>
           <p class="text-sm sm:text-base text-[#2F4860]/85 dark:text-[#DCEEFF]/90 leading-relaxed">${escapeHtml(project.overview)}</p>
         </div>
 
         <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2">
+          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-2">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.challenge)}</h3>
             <p class="text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90 leading-relaxed">${escapeHtml(project.challenge)}</p>
           </div>
-          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2">
+          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-2">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.solution)}</h3>
             <p class="text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90 leading-relaxed">${escapeHtml(project.solution)}</p>
           </div>
         </div>
       </div>
 
+      <!-- End-to-End UX Design Process (For UI/UX Projects) -->
+      ${renderDesignProcessSection(project, pui)}
+
       <!-- Deliverables & Color Palette / Tools -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div class="md:col-span-7 p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+        <div class="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.deliverables)}</h3>
           <ul class="space-y-2">
             ${project.deliverables
@@ -1089,28 +1315,24 @@ function renderCaseStudyModal() {
         </div>
 
         <div class="md:col-span-5 space-y-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.toolsStack)}</h3>
-            <div class="flex flex-wrap gap-2">
-              ${project.tools
-                .map(
-                  (tool) => `<span class="px-3 py-1 rounded-full bg-[#DCEEFF]/70 dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] text-xs font-mono font-semibold">${escapeHtml(tool)}</span>`
-                )
-                .join('')}
-            </div>
+            <p class="text-xs sm:text-sm font-mono text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed">
+              ${escapeHtml(project.tools.join(' · '))}
+            </p>
           </div>
 
           ${
             project.colorPalette && project.colorPalette.length
-              ? `<div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+              ? `<div class="p-6 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
                   <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.colorPalette)}</h3>
-                  <div class="flex flex-wrap gap-3">
+                  <div class="flex flex-wrap gap-2.5">
                     ${project.colorPalette
                       .map(
                         (hex) => `
-                      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-[#DCEEFF] dark:border-[#2F4860]">
-                        <span class="w-5 h-5 rounded-full border border-black/15" style="background:${escapeHtml(hex)};"></span>
-                        <span class="font-mono text-[11px] font-bold">${escapeHtml(hex)}</span>
+                      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#DCEEFF] dark:border-[#252D3D]">
+                        <span class="w-4 h-4 rounded-full border border-black/15" style="background:${escapeHtml(hex)};"></span>
+                        <span class="font-mono text-[11px] font-semibold">${escapeHtml(hex)}</span>
                       </div>`
                       )
                       .join('')}
@@ -1124,7 +1346,7 @@ function renderCaseStudyModal() {
       <!-- Optional Figma Embed -->
       ${
         project.figmaEmbedUrl
-          ? `<div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-4">
+          ? `<div id="cs-figma-embed" class="scroll-mt-20 p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#151A24] border border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
               <div class="flex items-center justify-between gap-4">
                 <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(pui.figmaPreview)}</h3>
                 ${
@@ -1133,7 +1355,7 @@ function renderCaseStudyModal() {
                     : ''
                 }
               </div>
-              <div class="rounded-2xl overflow-hidden border border-[#DCEEFF] dark:border-[#2F4860] aspect-video bg-[#FAFCFF] dark:bg-[#111A24]">
+              <div class="rounded-xl overflow-hidden border border-[#DCEEFF] dark:border-[#252D3D] aspect-video bg-[#FAFCFF] dark:bg-[#0D1017]">
                 <iframe src="${escapeHtml(project.figmaEmbedUrl)}" class="w-full h-full border-0" allowfullscreen loading="lazy" title="Figma Preview"></iframe>
               </div>
             </div>`
@@ -1142,9 +1364,9 @@ function renderCaseStudyModal() {
     </div>
 
     <!-- Bottom Footer Navigation -->
-    <div class="border-t border-[#DCEEFF] dark:border-[#2F4860] bg-white dark:bg-[#172431] px-4 sm:px-8 py-5 mt-8">
+    <div class="border-t border-[#DCEEFF] dark:border-[#252D3D] bg-white dark:bg-[#121620] px-4 sm:px-8 py-5 mt-8">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <button id="cs-prev-bottom" type="button" class="px-4 py-2 rounded-full border-2 border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] text-xs font-syne font-bold cursor-pointer">
+        <button id="cs-prev-bottom" type="button" class="px-4 py-2 rounded-full border border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9] text-xs font-syne font-bold cursor-pointer">
           ${escapeHtml(pui.prevProject)}
         </button>
         <button id="cs-back-bottom" type="button" class="px-5 py-2 rounded-full bg-[#FFF7CC] text-[#2F4860] border border-[#E7DB99] text-xs font-syne font-bold cursor-pointer hover:bg-[#DCEEFF]">
@@ -1160,11 +1382,13 @@ function renderCaseStudyModal() {
   const goPrev = () => {
     activeProjectIndex = (activeProjectIndex - 1 + total) % total;
     activeGalleryIdx = 0;
+    activeProcessStageIdx = 0;
     renderCaseStudyModal();
   };
   const goNext = () => {
     activeProjectIndex = (activeProjectIndex + 1) % total;
     activeGalleryIdx = 0;
+    activeProcessStageIdx = 0;
     renderCaseStudyModal();
   };
 
@@ -1175,6 +1399,44 @@ function renderCaseStudyModal() {
   modal.querySelector('#cs-prev-bottom')?.addEventListener('click', goPrev);
   modal.querySelector('#cs-next-top')?.addEventListener('click', goNext);
   modal.querySelector('#cs-next-bottom')?.addEventListener('click', goNext);
+
+  const rerenderProcessInPlace = () => {
+    const scrollPos = modal.scrollTop;
+    renderCaseStudyModal();
+    modal.scrollTop = scrollPos;
+  };
+
+  modal.querySelectorAll('[data-process-stage]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeProcessStageIdx = Number(btn.getAttribute('data-process-stage')) || 0;
+      rerenderProcessInPlace();
+    });
+  });
+
+  modal.querySelectorAll('[data-process-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-process-mode');
+      if (mode === 'step' || mode === 'all') {
+        processViewMode = mode;
+        rerenderProcessInPlace();
+      }
+    });
+  });
+
+  modal.querySelector('#cs-stage-prev')?.addEventListener('click', () => {
+    if (activeProcessStageIdx > 0) {
+      activeProcessStageIdx -= 1;
+      rerenderProcessInPlace();
+    }
+  });
+
+  modal.querySelector('#cs-stage-next')?.addEventListener('click', () => {
+    const count = project.designProcess?.stages?.length || 0;
+    if (activeProcessStageIdx < count - 1) {
+      activeProcessStageIdx += 1;
+      rerenderProcessInPlace();
+    }
+  });
 
   modal.querySelectorAll('.cs-thumb-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1210,76 +1472,80 @@ function renderITBASection() {
   const rui = t(currentLang).runaUi;
 
   container.innerHTML = `
-    <div class="bg-white dark:bg-[#1A2837] rounded-3xl border-2 border-[#DCEEFF] dark:border-[#2F4860] shadow-xl shadow-[#7DA7D9]/10 overflow-hidden">
+    <div class="group bg-white/95 dark:bg-[#151A24]/95 rounded-[28px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#9CC0E6] dark:hover:border-[#72E2E6]/45 shadow-[0_12px_36px_-22px_rgba(47,72,96,0.16)] hover:shadow-[0_24px_56px_-24px_rgba(47,72,96,0.22)] dark:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.55)] transition-all duration-300 overflow-hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <!-- Left: Clean Cover Preview -->
-        <div class="lg:col-span-5 bg-[#DCEEFF]/35 dark:bg-[#162331] flex items-center justify-center p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#DCEEFF] dark:border-[#2F4860]">
-          <div class="w-full rounded-2xl overflow-hidden border-2 border-[#DCEEFF] dark:border-[#2F4860] shadow-md bg-white dark:bg-[#1A2837]">
+        <!-- Left: Airy Gallery Cover Stage -->
+        <div class="lg:col-span-5 p-4 sm:p-5 lg:p-6 flex items-center justify-center bg-[#EEF5FD]/70 dark:bg-[#0F141F]">
+          <button
+            type="button"
+            id="open-runa-cover-btn"
+            class="block w-full rounded-2xl overflow-hidden bg-white dark:bg-[#151A24] shadow-[0_14px_34px_-16px_rgba(47,72,96,0.26)] dark:shadow-none ring-1 ring-white/80 dark:ring-[#252D3D] cursor-pointer text-left"
+          >
             <img
               src="${escapeHtml(runa.itBaCaseStudy.coverImage)}"
               alt="${escapeHtml(runa.itBaCaseStudy.title)}"
-              class="w-full aspect-[16/10] object-cover"
+              class="w-full aspect-[16/11] object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-out"
               loading="lazy"
             />
-          </div>
+          </button>
         </div>
 
-        <!-- Right: Consolidated RUNA Master Document Summary -->
-        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <!-- Right: Editorial Summary & Clean Hairline Chapter Index -->
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
           <div class="space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-[#2F4860] text-[#FFF7CC] font-mono text-xs font-bold">
-                ${escapeHtml(runa.itBaCaseStudy.code)}
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span class="text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide">
+                ${escapeHtml(runa.itBaCaseStudy.code)} · ${escapeHtml(runa.masterPdf.pageCount)} ${escapeHtml(rui.pagesUnit)} · ${escapeHtml(runa.projectMeta.methodology)}
               </span>
-              <span class="px-3 py-1 rounded-full bg-[#FFF7CC] text-[#2F4860] font-mono text-xs font-bold border border-[#E7DB99]">
-                ${escapeHtml(runa.masterPdf.pageCount)} ${escapeHtml(rui.pagesUnit)} · ${escapeHtml(runa.masterPdf.sizeLabel)}
-              </span>
-              <span class="px-3 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] font-mono text-xs font-semibold">
-                ${escapeHtml(runa.itBaCaseStudy.year)} · ${escapeHtml(runa.projectMeta.methodology)}
+              <span class="text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
+                ${escapeHtml(runa.itBaCaseStudy.year)}
               </span>
             </div>
 
             <div>
-              <h3 class="font-syne font-extrabold text-2xl sm:text-3xl text-[#2F4860] dark:text-white leading-tight">
+              <h3 class="font-syne font-bold text-2xl sm:text-[28px] tracking-tight text-[#2F4860] dark:text-white leading-tight">
                 ${escapeHtml(runa.itBaCaseStudy.title)}
               </h3>
-              <p class="font-fraunces italic text-sm sm:text-base text-[#7DA7D9] dark:text-[#FFF7CC] mt-1">
+              <p class="font-fraunces italic text-sm text-[#2F4860]/65 dark:text-[#FFF7CC]/80 mt-1">
                 ${escapeHtml(runa.itBaCaseStudy.subtitle)} · ${escapeHtml(runa.itBaCaseStudy.client)}
               </p>
             </div>
 
-            <p class="text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90 leading-relaxed font-sans-body">
+            <p class="text-[13.5px] sm:text-sm text-[#2F4860]/75 dark:text-[#DCEEFF]/78 leading-relaxed font-sans-body">
               ${escapeHtml(runa.itBaCaseStudy.summary)}
             </p>
 
-            <!-- 6 Chapters Quick Preview -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+            <!-- 6 Chapters Editorial Hairline Index -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 pt-2">
               ${runa.chapters
                 .map(
                   (ch) => `
                 <button
                   type="button"
                   data-open-runa-chapter="${escapeHtml(ch.id)}"
-                  class="text-left p-2.5 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] transition-all cursor-pointer group"
+                  class="flex items-center justify-between gap-3 py-2.5 border-b border-[#EAF2FC] dark:border-[#202838] hover:border-[#7DA7D9] dark:hover:border-[#72E2E6]/65 text-left transition-colors cursor-pointer group/ch"
                 >
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[#7DA7D9] font-bold">
-                    <span>${escapeHtml(ch.number)}</span>
-                    <span>${escapeHtml(ch.pages)}</span>
+                  <div class="flex items-baseline gap-2.5 min-w-0">
+                    <span class="text-[11px] font-mono font-semibold text-[#7DA7D9] dark:text-[#72E2E6] tabular-nums shrink-0">${escapeHtml(ch.number)}</span>
+                    <span class="font-syne font-semibold text-[13px] text-[#2F4860] dark:text-white/95 group-hover/ch:text-[#5C8DC2] dark:group-hover/ch:text-[#FFF7CC] truncate transition-colors">
+                      ${escapeHtml(ch.shortTitle)}
+                    </span>
                   </div>
-                  <p class="font-syne font-bold text-xs text-[#2F4860] dark:text-white group-hover:text-[#7DA7D9] truncate mt-0.5">
-                    ${escapeHtml(ch.shortTitle)}
-                  </p>
+                  <div class="flex items-center gap-1.5 shrink-0 text-[10.5px] font-mono text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
+                    <span>${escapeHtml(ch.pages)}</span>
+                    <span class="opacity-0 -translate-x-1 group-hover/ch:opacity-100 group-hover/ch:translate-x-0 text-[#7DA7D9] dark:text-[#72E2E6] transition-all">→</span>
+                  </div>
                 </button>`
                 )
                 .join('')}
             </div>
           </div>
 
-          <div class="pt-4 border-t border-[#DCEEFF] dark:border-[#2F4860] flex flex-wrap items-center justify-between gap-3">
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
             <button
               id="open-runa-viewer-btn"
               type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F4860] hover:bg-[#7DA7D9] text-[#FFF7CC] hover:text-[#2F4860] font-syne font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer active:scale-95"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F4860] hover:bg-[#5C8DC2] text-[#FFF7CC] hover:text-white dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF] font-syne font-bold text-xs tracking-wide transition-all cursor-pointer active:scale-95"
             >
               <span>${escapeHtml(rui.openCaseStudyBtn)}</span>
               <span>→</span>
@@ -1291,6 +1557,10 @@ function renderITBASection() {
   `;
 
   document.getElementById('open-runa-viewer-btn')?.addEventListener('click', () => {
+    openRunaDocModal('case-study');
+  });
+
+  document.getElementById('open-runa-cover-btn')?.addEventListener('click', () => {
     openRunaDocModal('case-study');
   });
 
@@ -1321,13 +1591,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
     return `
       <div class="space-y-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch1Problems)}</h3>
             <div class="space-y-2.5">
               ${runa.caseStudyData.problems
                 .map(
                   (p) => `
-                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860]">
+                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D]">
                   <p class="font-syne font-bold text-xs text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(p.title)}</p>
                   <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/85 mt-0.5">${escapeHtml(p.desc)}</p>
                 </div>`
@@ -1336,7 +1606,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
             </div>
           </div>
 
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch1Objectives)}</h3>
             <ul class="space-y-2 text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90">
               ${runa.caseStudyData.objectives
@@ -1345,7 +1615,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
                 )
                 .join('')}
             </ul>
-            <div class="pt-3 border-t border-[#DCEEFF] dark:border-[#2F4860]">
+            <div class="pt-3 border-t border-[#DCEEFF] dark:border-[#252D3D]">
               <p class="font-mono text-[11px] font-bold uppercase text-[#7DA7D9] mb-2">${escapeHtml(rui.ch1Outcomes)}</p>
               <ul class="space-y-1.5 text-xs text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
                 ${runa.caseStudyData.outcomes
@@ -1358,13 +1628,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
           </div>
         </div>
 
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-4">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch1Responsibilities)}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             ${runa.caseStudyData.responsibilities
               .map(
                 (r) => `
-              <div class="p-4 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860]">
+              <div class="p-4 rounded-2xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D]">
                 <h4 class="font-syne font-bold text-xs text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(r.title)}</h4>
                 <p class="text-xs text-[#2F4860]/80 dark:text-[#DCEEFF]/85 mt-1 leading-relaxed">${escapeHtml(r.desc)}</p>
               </div>`
@@ -1374,7 +1644,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2.5">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2.5">
             <h4 class="font-syne font-bold text-base text-[#2F4860] dark:text-white">${escapeHtml(rui.ch1AdminNeeds)}</h4>
             <ul class="space-y-1.5 text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
               ${runa.caseStudyData.adminCapabilities
@@ -1382,7 +1652,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
                 .join('')}
             </ul>
           </div>
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2.5">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2.5">
             <h4 class="font-syne font-bold text-base text-[#2F4860] dark:text-white">${escapeHtml(rui.ch1WargaNeeds)}</h4>
             <ul class="space-y-1.5 text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/85">
               ${runa.caseStudyData.wargaCapabilities
@@ -1392,7 +1662,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
           </div>
         </div>
 
-        <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/75 dark:bg-[#203244] border border-[#E7DB99] dark:border-[#2F4860]">
+        <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/75 dark:bg-[#1D2432] border border-[#E7DB99] dark:border-[#252D3D]">
           <p class="font-mono text-[11px] font-bold uppercase text-[#2F4860] dark:text-[#FFF7CC] mb-1">${escapeHtml(rui.ch1KeyLearning)}</p>
           <p class="text-xs sm:text-sm text-[#2F4860] dark:text-[#DCEEFF] leading-relaxed">${escapeHtml(runa.caseStudyData.keyLearning)}</p>
         </div>
@@ -1403,19 +1673,19 @@ function renderRunaChapterBody(chapterId, runa, rui) {
   if (chapterId === 'brd') {
     return `
       <div class="space-y-6">
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch2ExecSummary)}</h3>
           <p class="text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90 leading-relaxed">${escapeHtml(runa.brdData.executiveSummary)}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch2ProblemMap)}</h3>
             <div class="space-y-2.5">
               ${runa.brdData.problemMatrix
                 .map(
                   (row) => `
-                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs">
+                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs">
                   <p class="font-bold text-[#2F4860] dark:text-white">${escapeHtml(row.area)}</p>
                   <p class="text-[#7DA7D9] dark:text-[#FFF7CC] mt-0.5">→ ${escapeHtml(row.need)}</p>
                 </div>`
@@ -1424,13 +1694,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
             </div>
           </div>
 
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch2Stakeholders)}</h3>
             <div class="space-y-2.5">
               ${runa.brdData.stakeholders
                 .map(
                   (st) => `
-                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs">
+                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs">
                   <p class="font-syne font-bold text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(st.name)}</p>
                   <p class="text-[#2F4860]/80 dark:text-[#DCEEFF]/85 mt-0.5">${escapeHtml(st.interest)}</p>
                 </div>`
@@ -1440,13 +1710,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
           </div>
         </div>
 
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch2BrHeading)}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${runa.brdData.businessRequirements
               .map(
                 (br) => `
-              <div class="p-3.5 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860]">
+              <div class="p-3.5 rounded-2xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D]">
                 <div class="flex items-center gap-2 mb-1">
                   <span class="px-2 py-0.5 rounded bg-[#2F4860] text-[#FFF7CC] font-mono text-[10px] font-bold">${escapeHtml(br.id)}</span>
                   <span class="font-syne font-bold text-xs text-[#2F4860] dark:text-white">${escapeHtml(br.area)}</span>
@@ -1459,11 +1729,11 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860]">
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D]">
             <p class="font-mono text-xs font-bold text-emerald-600 mb-1">${escapeHtml(rui.ch2InScope)}</p>
             <p class="text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90">${escapeHtml(runa.brdData.scope.inScope)}</p>
           </div>
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860]">
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D]">
             <p class="font-mono text-xs font-bold text-amber-600 mb-1">${escapeHtml(rui.ch2OutScope)}</p>
             <p class="text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90">${escapeHtml(runa.brdData.scope.outOfScope)}</p>
           </div>
@@ -1479,7 +1749,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
           ${runa.srsData.actors
             .map(
               (a) => `
-            <div class="p-5 rounded-2xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860]">
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D]">
               <span class="px-2.5 py-0.5 rounded-full bg-[#2F4860] text-[#FFF7CC] font-mono text-xs font-bold">${escapeHtml(a.actor)}</span>
               <p class="text-xs sm:text-sm text-[#2F4860]/85 dark:text-[#DCEEFF]/90 mt-2">${escapeHtml(a.access)}</p>
             </div>`
@@ -1487,19 +1757,19 @@ function renderRunaChapterBody(chapterId, runa, rui) {
             .join('')}
         </div>
 
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch3FrHeading)}</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="border-b-2 border-[#DCEEFF] dark:border-[#2F4860] font-mono text-[#7DA7D9]">
+                <tr class="border-b-2 border-[#DCEEFF] dark:border-[#252D3D] font-mono text-[#7DA7D9]">
                   <th class="py-2 pr-3">${escapeHtml(rui.ch3Id)}</th>
                   <th class="py-2 pr-3">${escapeHtml(rui.ch3Actor)}</th>
                   <th class="py-2 pr-3">${escapeHtml(rui.ch3Spec)}</th>
                   <th class="py-2">${escapeHtml(rui.ch3Trace)}</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#DCEEFF]/70 dark:divide-[#2F4860]/70">
+              <tbody class="divide-y divide-[#DCEEFF]/70 dark:divide-[#252D3D]/80">
                 ${runa.srsData.functionalRequirements
                   .map(
                     (fr) => `
@@ -1517,12 +1787,12 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2.5">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2.5">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch3RulesHeading)}</h3>
             ${runa.srsData.businessRules
               .map(
                 (rb) => `
-              <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs">
+              <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs">
                 <span class="font-mono font-bold text-[#7DA7D9]">${escapeHtml(rb.id)}:</span>
                 <span> ${escapeHtml(rb.rule)}</span>
               </div>`
@@ -1530,19 +1800,19 @@ function renderRunaChapterBody(chapterId, runa, rui) {
               .join('')}
           </div>
 
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-4">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
             <div>
               <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white mb-2">${escapeHtml(rui.ch3EntitiesHeading)}</h3>
               <p class="text-xs font-mono text-[#7DA7D9] mb-2">${escapeHtml(runa.srsData.technicalEnv)}</p>
               <div class="flex flex-wrap gap-1.5">
                 ${runa.srsData.dataEntities
                   .map(
-                    (ent) => `<span class="px-2.5 py-1 rounded-full bg-[#DCEEFF]/70 dark:bg-[#203244] text-[11px] font-mono font-semibold">${escapeHtml(ent)}</span>`
+                    (ent) => `<span class="px-2.5 py-1 rounded-full bg-[#DCEEFF]/70 dark:bg-[#1D2432] text-[11px] font-mono font-semibold">${escapeHtml(ent)}</span>`
                   )
                   .join('')}
               </div>
             </div>
-            <div class="pt-3 border-t border-[#DCEEFF] dark:border-[#2F4860] space-y-1.5">
+            <div class="pt-3 border-t border-[#DCEEFF] dark:border-[#252D3D] space-y-1.5">
               <p class="font-mono text-xs font-bold text-[#7DA7D9]">${escapeHtml(rui.ch3TraceHeading)}</p>
               ${runa.srsData.traceability
                 .map(
@@ -1559,13 +1829,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
   if (chapterId === 'business-process') {
     return `
       <div class="space-y-6">
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
           <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch4Comparison)}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${runa.businessProcessData.asIsToBe
               .map(
                 (item) => `
-              <div class="p-4 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs space-y-1.5">
+              <div class="p-4 rounded-2xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs space-y-1.5">
                 <p class="font-syne font-bold text-sm text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(item.area)}</p>
                 <p><strong class="text-rose-500">As-Is:</strong> ${escapeHtml(item.asIs)}</p>
                 <p><strong class="text-emerald-600">To-Be:</strong> ${escapeHtml(item.toBe)}</p>
@@ -1576,14 +1846,14 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch4PaymentFlow)}</h3>
             <p class="text-xs font-mono text-[#7DA7D9]">${escapeHtml(runa.businessProcessData.paymentFlow.actors)}</p>
             <div class="space-y-2">
               ${runa.businessProcessData.paymentFlow.steps
                 .map(
                   (s) => `
-                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs">
+                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs">
                   <span class="font-mono font-bold text-[#7DA7D9]">${escapeHtml(s.step)} (${escapeHtml(s.actor)}):</span>
                   <span> ${escapeHtml(s.activity)}</span>
                 </div>`
@@ -1592,7 +1862,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
             </div>
           </div>
 
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
             <h3 class="font-syne font-bold text-lg text-[#2F4860] dark:text-white">${escapeHtml(rui.ch4ComplaintFlow)}</h3>
             <div class="flex flex-wrap gap-1.5">
               ${runa.businessProcessData.complaintFlow.statuses
@@ -1605,7 +1875,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
               ${runa.businessProcessData.complaintFlow.steps
                 .map(
                   (s) => `
-                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] text-xs">
+                <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] text-xs">
                   <span class="font-mono font-bold text-[#7DA7D9]">${escapeHtml(s.step)} (${escapeHtml(s.actor)}):</span>
                   <span> ${escapeHtml(s.activity)}</span>
                 </div>`
@@ -1615,7 +1885,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-[#DCEEFF]/50 dark:bg-[#203244] border border-[#BDDAF7] dark:border-[#2F4860] text-xs sm:text-sm">
+        <div class="p-5 rounded-2xl bg-[#DCEEFF]/50 dark:bg-[#1D2432] border border-[#BDDAF7] dark:border-[#252D3D] text-xs sm:text-sm">
           <strong class="font-mono text-[#2F4860] dark:text-[#FFF7CC]">${escapeHtml(rui.ch4Controls)}</strong>
           <span> ${escapeHtml(runa.businessProcessData.controlsAndOpenIssues)}</span>
         </div>
@@ -1629,14 +1899,14 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         ${runa.backlogData.sprints
           .map(
             (sprint) => `
-          <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#DCEEFF] dark:border-[#2F4860]">
+          <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#DCEEFF] dark:border-[#252D3D]">
               <div>
                 <h3 class="font-syne font-extrabold text-lg text-[#2F4860] dark:text-white">${escapeHtml(sprint.name)}</h3>
                 <p class="text-xs text-[#7DA7D9] font-mono">${escapeHtml(rui.ch5Deliverable)}: ${escapeHtml(sprint.deliverable)}</p>
               </div>
               <div class="flex flex-wrap gap-2 text-[11px] font-mono">
-                <span class="px-2.5 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] font-semibold">${escapeHtml(rui.ch5Plan)}: ${escapeHtml(sprint.timelinePlan)}</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#1D2432] text-[#2F4860] dark:text-[#DCEEFF] font-semibold">${escapeHtml(rui.ch5Plan)}: ${escapeHtml(sprint.timelinePlan)}</span>
                 <span class="px-2.5 py-1 rounded-full bg-[#FFF7CC] text-[#2F4860] border border-[#E7DB99] font-bold">${escapeHtml(rui.ch5Actual)}: ${escapeHtml(sprint.timelineActual)}</span>
               </div>
             </div>
@@ -1645,7 +1915,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
               ${sprint.items
                 .map(
                   (pb) => `
-                <div class="p-3.5 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] space-y-1">
+                <div class="p-3.5 rounded-2xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] space-y-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-[11px] font-bold text-[#7DA7D9]">${escapeHtml(pb.id)}</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
@@ -1669,13 +1939,13 @@ function renderRunaChapterBody(chapterId, runa, rui) {
 
   return `
     <div class="space-y-6">
-      <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-4">
+      <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-4">
         <p class="text-sm text-[#2F4860]/90 dark:text-[#DCEEFF]/90 leading-relaxed">${escapeHtml(runa.uatData.objective)}</p>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
           ${runa.uatData.indicators
             .map(
               (ind) => `
-            <div class="p-3 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860]">
+            <div class="p-3 rounded-2xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D]">
               <p class="text-[10px] font-mono uppercase text-[#7DA7D9] font-bold">${escapeHtml(ind.label)}</p>
               <p class="font-syne font-extrabold text-sm text-[#2F4860] dark:text-white mt-0.5">${escapeHtml(ind.value)}</p>
             </div>`
@@ -1685,12 +1955,12 @@ function renderRunaChapterBody(chapterId, runa, rui) {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2.5">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2.5">
           <h3 class="font-syne font-bold text-base text-[#2F4860] dark:text-white">${escapeHtml(rui.ch6AdminInstr)}</h3>
           ${runa.uatData.adminItems
             .map(
               (q) => `
-            <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] flex items-start justify-between gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] flex items-start justify-between gap-3 text-xs">
               <div><strong class="font-mono text-[#7DA7D9]">${escapeHtml(q.id)}</strong> ${escapeHtml(q.statement)}</div>
               <span class="shrink-0 font-mono font-bold px-2 py-0.5 rounded bg-[#FFF7CC] text-[#2F4860]">${escapeHtml(q.pct)}</span>
             </div>`
@@ -1698,12 +1968,12 @@ function renderRunaChapterBody(chapterId, runa, rui) {
             .join('')}
         </div>
 
-        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-2.5">
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-2.5">
           <h3 class="font-syne font-bold text-base text-[#2F4860] dark:text-white">${escapeHtml(rui.ch6WargaInstr)}</h3>
           ${runa.uatData.wargaItems
             .map(
               (q) => `
-            <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] flex items-start justify-between gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#FAFCFF] dark:bg-[#1D2432] border border-[#DCEEFF] dark:border-[#252D3D] flex items-start justify-between gap-3 text-xs">
               <div><strong class="font-mono text-[#7DA7D9]">${escapeHtml(q.id)}</strong> ${escapeHtml(q.statement)}</div>
               <span class="shrink-0 font-mono font-bold px-2 py-0.5 rounded bg-[#FFF7CC] text-[#2F4860]">${escapeHtml(q.pct)}</span>
             </div>`
@@ -1712,7 +1982,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         </div>
       </div>
 
-      <div class="p-6 rounded-3xl bg-white dark:bg-[#1A2837] border-2 border-[#DCEEFF] dark:border-[#2F4860] space-y-3">
+      <div class="p-6 rounded-3xl bg-white dark:bg-[#151A24] border-2 border-[#DCEEFF] dark:border-[#252D3D] space-y-3">
         <h3 class="font-syne font-bold text-base text-[#2F4860] dark:text-white">${escapeHtml(rui.ch6LikertTitle)}</h3>
         <div class="space-y-2">
           ${runa.uatData.distribution
@@ -1724,7 +1994,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
                   <span>${escapeHtml(d.label)}</span>
                   <span>${escapeHtml(d.count)} ${escapeHtml(rui.ch6ResponsesUnit)} (${widthPct}%)</span>
                 </div>
-                <div class="h-2.5 w-full rounded-full bg-[#DCEEFF]/60 dark:bg-[#203244] overflow-hidden">
+                <div class="h-2.5 w-full rounded-full bg-[#DCEEFF]/60 dark:bg-[#1D2432] overflow-hidden">
                   <div class="h-full rounded-full bg-[#7DA7D9]" style="width:${widthPct}%;"></div>
                 </div>
               </div>`;
@@ -1734,7 +2004,7 @@ function renderRunaChapterBody(chapterId, runa, rui) {
         <p class="text-xs font-mono text-[#7DA7D9] pt-2">${escapeHtml(runa.uatData.summaryNote)}</p>
       </div>
 
-      <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/75 dark:bg-[#203244] border border-[#E7DB99] dark:border-[#2F4860] space-y-1.5 text-xs sm:text-sm">
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#FFF7CC]/75 dark:bg-[#1D2432] border border-[#E7DB99] dark:border-[#252D3D] space-y-1.5 text-xs sm:text-sm">
         <p><strong>${escapeHtml(rui.ch6Conclusion)}</strong> ${escapeHtml(runa.uatData.evaluationResult)}</p>
         <p><strong>${escapeHtml(rui.ch6Limitation)}</strong> ${escapeHtml(runa.uatData.limitation)}</p>
         <p><strong>${escapeHtml(rui.ch6Recommendation)}</strong> ${escapeHtml(runa.uatData.recommendation)}</p>
@@ -1765,9 +2035,9 @@ function renderRunaDocModal() {
 
   modal.innerHTML = `
     <!-- Clean Top Sticky Header Bar -->
-    <div class="sticky top-0 z-30 bg-[#FAFCFF]/95 dark:bg-[#111A24]/95 backdrop-blur-md border-b border-[#DCEEFF] dark:border-[#2F4860] px-4 sm:px-8 py-3.5">
+    <div class="sticky top-0 z-30 bg-[#FAFCFF]/95 dark:bg-[#0D1017]/90 backdrop-blur-md border-b border-[#DCEEFF] dark:border-[#252D3D] px-4 sm:px-8 py-3.5">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
-        <button id="runa-back-top" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCEEFF]/70 dark:bg-[#203244] hover:bg-[#7DA7D9] text-[#2F4860] dark:text-white hover:text-[#2F4860] text-xs font-syne font-bold transition-colors cursor-pointer">
+        <button id="runa-back-top" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCEEFF]/70 dark:bg-[#1D2432] hover:bg-[#7DA7D9] text-[#2F4860] dark:text-white hover:text-[#2F4860] text-xs font-syne font-bold transition-colors cursor-pointer">
           <span>←</span>
           <span>${escapeHtml(rui.backBtn)}</span>
         </button>
@@ -1788,7 +2058,7 @@ function renderRunaDocModal() {
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-full bg-[#2F4860] text-[#FFF7CC] font-mono text-xs font-bold">${escapeHtml(runa.projectMeta.methodology)}</span>
-            <span class="px-3 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#DCEEFF] font-mono text-xs font-semibold">${escapeHtml(runa.projectMeta.targetObject)}</span>
+            <span class="px-3 py-1 rounded-full bg-[#DCEEFF] dark:bg-[#1D2432] text-[#2F4860] dark:text-[#DCEEFF] font-mono text-xs font-semibold">${escapeHtml(runa.projectMeta.targetObject)}</span>
             <span class="px-3 py-1 rounded-full bg-[#FFF7CC] text-[#2F4860] font-mono text-xs font-bold border border-[#E7DB99]">${escapeHtml(runa.projectMeta.year)}</span>
           </div>
           <h1 class="font-syne font-extrabold text-2xl sm:text-4xl text-[#2F4860] dark:text-white tracking-tight">
@@ -1800,10 +2070,10 @@ function renderRunaDocModal() {
         </div>
 
         <!-- Master PDF Card -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1A2837] border-2 border-[#72E2E6]/50 dark:border-[#72E2E6]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#151A24] border-2 border-[#72E2E6]/50 dark:border-[#72E2E6]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#DCEEFF] dark:bg-[#203244] text-[#2F4860] dark:text-[#FFF7CC] font-mono text-[10px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#DCEEFF] dark:bg-[#1D2432] text-[#2F4860] dark:text-[#FFF7CC] font-mono text-[10px] font-bold">
                 ${escapeHtml(runa.masterPdf.pageCount)} ${escapeHtml(rui.pagesUnit)} · ${escapeHtml(runa.masterPdf.sizeLabel)}
               </span>
             </div>
@@ -1823,7 +2093,7 @@ function renderRunaDocModal() {
             <a
               href="${escapeHtml(runa.masterPdf.url)}"
               download="${escapeHtml(runa.masterPdf.downloadName)}"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white dark:bg-[#203244] border border-[#BDDAF7] dark:border-[#2F4860] hover:border-[#7DA7D9] text-[#2F4860] dark:text-white font-syne font-bold text-xs transition-colors"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white dark:bg-[#1D2432] border border-[#BDDAF7] dark:border-[#252D3D] hover:border-[#7DA7D9] text-[#2F4860] dark:text-white font-syne font-bold text-xs transition-colors"
             >
               <span>${escapeHtml(rui.downloadPdf)}</span>
               <span>↓</span>
@@ -1842,7 +2112,7 @@ function renderRunaDocModal() {
               class="runa-chapter-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer border ${
                 ch.id === currentChapter.id
                   ? 'bg-[#2F4860] text-[#FFF7CC] border-[#2F4860] shadow-xs'
-                  : 'bg-white dark:bg-[#1A2837] text-[#2F4860] dark:text-[#DCEEFF] border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9]'
+                  : 'bg-white dark:bg-[#151A24] text-[#2F4860] dark:text-[#DCEEFF] border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9]'
               }"
             >
               ${escapeHtml(ch.number)}. ${escapeHtml(ch.shortTitle)}
@@ -1857,11 +2127,11 @@ function renderRunaDocModal() {
     </div>
 
     <!-- Bottom Chapter Navigation -->
-    <div class="border-t border-[#DCEEFF] dark:border-[#2F4860] bg-white dark:bg-[#172431] px-4 sm:px-8 py-5 mt-8">
+    <div class="border-t border-[#DCEEFF] dark:border-[#252D3D] bg-white dark:bg-[#121620] px-4 sm:px-8 py-5 mt-8">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
         ${
           prevChapter
-            ? `<button type="button" data-switch-chapter="${escapeHtml(prevChapter.id)}" class="runa-chapter-pill px-4 py-2 rounded-full border-2 border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] text-xs font-syne font-bold cursor-pointer">
+            ? `<button type="button" data-switch-chapter="${escapeHtml(prevChapter.id)}" class="runa-chapter-pill px-4 py-2 rounded-full border-2 border-[#DCEEFF] dark:border-[#252D3D] hover:border-[#7DA7D9] text-xs font-syne font-bold cursor-pointer">
                 ← ${escapeHtml(prevChapter.number)}. ${escapeHtml(prevChapter.shortTitle)}
               </button>`
             : '<span></span>'
@@ -1906,39 +2176,32 @@ function renderExperienceTimeline() {
   container.innerHTML = timeline
     .map(
       (item, idx) => `
-    <div class="reveal-on-scroll relative group">
+    <div class="reveal-on-scroll relative group pb-6 last:pb-0 border-b border-[#DCEEFF]/70 dark:border-[#252D3D]/70 last:border-b-0">
       <!-- Timeline Node -->
-      <span class="absolute -left-[31px] sm:-left-[35px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#1A2837] ${
-        idx === 0 ? 'bg-[#72E2E6] shadow-[0_0_10px_rgba(114,226,230,0.75)]' : 'bg-[#7DA7D9]'
+      <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#FAFCFF] dark:ring-[#0D1017] ${
+        idx === 0 ? 'bg-[#72E2E6]' : 'bg-[#7DA7D9]'
       } group-hover:scale-125 transition-transform"></span>
 
-      <div class="p-4 sm:p-5 rounded-2xl bg-[#FAFCFF] dark:bg-[#203244] border border-[#DCEEFF] dark:border-[#2F4860] hover:border-[#7DA7D9] transition-all space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFF7CC] text-[#2F4860] font-mono text-[11px] font-bold border border-[#E7DB99]">
-              ${escapeHtml(item.year)}
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#2F4860] text-[#FFF7CC] font-mono text-[10px] font-bold">
-              ${escapeHtml(item.badge)}
-            </span>
+            <span class="font-bold text-[#2F4860] dark:text-[#FFF7CC] tabular-nums">${escapeHtml(item.year)}</span>
+            <span class="text-[#7DA7D9]/60">·</span>
+            <span class="text-[#7DA7D9] dark:text-[#72E2E6] font-semibold">${escapeHtml(item.badge)}</span>
           </div>
-          <span class="text-[11px] font-mono text-[#7DA7D9] font-semibold">${escapeHtml(item.org)}</span>
+          <span class="text-[11px] text-[#2F4860]/55 dark:text-[#DCEEFF]/55">${escapeHtml(item.org)}</span>
         </div>
 
-        <h4 class="font-syne font-bold text-sm sm:text-base text-[#2F4860] dark:text-white leading-snug">
+        <h4 class="font-syne font-bold text-base text-[#2F4860] dark:text-white leading-snug">
           ${escapeHtml(item.title)}
         </h4>
-        <p class="text-xs sm:text-sm text-[#2F4860]/80 dark:text-[#DCEEFF]/85 leading-relaxed font-sans-body">
+        <p class="text-xs sm:text-sm text-[#2F4860]/78 dark:text-[#DCEEFF]/80 leading-relaxed font-sans-body">
           ${escapeHtml(item.desc)}
         </p>
 
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          ${item.tags
-            .map(
-              (tag) => `<span class="px-2 py-0.5 rounded-full bg-[#DCEEFF]/70 dark:bg-[#162331] text-[#2F4860] dark:text-[#DCEEFF] font-mono text-[10px] font-semibold">${escapeHtml(tag)}</span>`
-            )
-            .join('')}
-        </div>
+        <p class="text-[11px] font-mono text-[#7DA7D9] dark:text-[#DCEEFF]/60 pt-1">
+          ${item.tags.map((tag) => escapeHtml(tag)).join(' · ')}
+        </p>
       </div>
     </div>`
     )
@@ -1986,15 +2249,14 @@ function initWorksFilter() {
   const workMarquees = document.querySelectorAll('[data-works-marquee]');
   if (!filterButtons.length) return;
 
-  const activeClasses = ['bg-[#2F4860]', 'text-[#FFF7CC]', 'border-[#2F4860]', 'shadow-2xs'];
+  const activeClasses = ['bg-[#2F4860]', 'text-[#FFF7CC]', 'dark:bg-[#FFF7CC]', 'dark:text-[#2F4860]'];
   const inactiveClasses = [
-    'bg-white',
-    'dark:bg-[#1A2837]',
-    'text-[#2F4860]',
-    'dark:text-[#DCEEFF]',
-    'border-[#DCEEFF]',
-    'dark:border-[#2F4860]',
-    'hover:border-[#7DA7D9]',
+    'text-[#2F4860]/75',
+    'dark:text-[#DCEEFF]/80',
+    'hover:bg-[#DCEEFF]/55',
+    'dark:hover:bg-[#1D2432]',
+    'hover:text-[#2F4860]',
+    'dark:hover:text-white',
   ];
 
   const applyFilter = (selected) => {
@@ -2113,7 +2375,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const heroScenicBg = document.getElementById('hero-scenic-bg');
   if (heroScenicBg) {
-    heroScenicBg.setAttribute('src', `${import.meta.env.BASE_URL}images/hero-scenic-sky.jpg`);
+    heroScenicBg.setAttribute('src', `${import.meta.env.BASE_URL}images/hero-tws-sky.jpg`);
   }
   initTheme();
   initLanguageSwitcher();
@@ -2123,7 +2385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertificatesCarouselNav();
   renderBackgroundStars();
   renderHeroScatteredStars();
-  initHeroFlyingStars();
+  initHeroCursorStars();
   renderMarqueeRibbons();
   applyLanguage(currentLang);
   initWorksFilter();

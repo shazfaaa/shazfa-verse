@@ -29,8 +29,8 @@
   }
 
   .dark body {
-    background-color: #172431;
-    color: #DCEEFF;
+    background-color: #0D1017;
+    color: #E4ECF5;
   }
 }
 
@@ -104,6 +104,27 @@
   border-top-right-radius: 0.75rem;
   border-bottom-left-radius: 4px;
   pointer-events: none;
+}
+
+.cover-echo-tag {
+  position: relative;
+}
+
+.cover-echo-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(225deg, #2F4860 48%, rgba(255, 255, 255, 0.55) 52%);
+  border-top-right-radius: 0.5rem;
+  border-bottom-left-radius: 3px;
+  pointer-events: none;
+}
+
+.dark .cover-echo-tag::after {
+  background: linear-gradient(225deg, #0D1017 48%, rgba(255, 255, 255, 0.32) 52%);
 }
 
 .sticker-star-glow {
@@ -207,36 +228,71 @@
   box-shadow: 0 0 6px currentColor;
 }
 
-/* Smooth Flying Stars on Hero Box Touch / Hover */
-@keyframes hero-star-fly {
+/* Subtle Optical Starlight Glow */
+.optical-star-glow {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 8px rgba(220, 238, 255, 0.45));
+}
+
+/* Calm Falling Optical Starlight Drifting from the Sky */
+@keyframes star-fall-sky {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+    transform: translate3d(0, -6vh, 0) scale(0.75);
   }
-  18% {
-    opacity: 0.95;
-    transform: translate3d(calc(var(--tx) * 0.22), calc(var(--ty) * 0.22), 0) scale(1.08) rotate(calc(var(--rot) * 0.25));
+  15% {
+    opacity: var(--star-opacity, 0.55);
   }
-  75% {
-    opacity: 0.78;
+  50% {
+    opacity: calc(var(--star-opacity, 0.55) * 1.15);
+    transform: translate3d(var(--sway-x, 12px), 48vh, 0) scale(1);
+  }
+  85% {
+    opacity: calc(var(--star-opacity, 0.55) * 0.65);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--tx), var(--ty), 0) scale(var(--end-scale, 0.45)) rotate(var(--rot));
+    transform: translate3d(var(--end-x, -8px), 104vh, 0) scale(0.65);
   }
 }
 
-.hero-flying-star {
+.hero-falling-star {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: star-fall-sky var(--fall-dur, 20s) linear var(--fall-delay, 0s) infinite;
+}
+
+/* Refined Cursor-Following Optical Starlight Trail */
+@keyframes cursor-star-trail {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+  }
+  20% {
+    opacity: var(--peak-opacity, 0.78);
+    transform: translate3d(calc(-50% + var(--drift-x, 4px) * 0.25), calc(-50% + 4px), 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--drift-x, 10px)), calc(-50% + var(--fall-y, 20px)), 0) scale(0.25);
+  }
+}
+
+.hero-cursor-star {
   position: absolute;
   pointer-events: none;
   user-select: none;
   will-change: transform, opacity;
-  animation: hero-star-fly var(--dur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+  animation: cursor-star-trail var(--dur, 0.85s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-flying-star {
+  .hero-falling-star,
+  .hero-cursor-star {
     animation: none;
+    opacity: 0.4;
   }
 }
 

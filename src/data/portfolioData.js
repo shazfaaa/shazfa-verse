@@ -224,6 +224,127 @@ const UI_DESIGN_PROJECTS_DATA = {
         { label: "Core Modules", value: "5 Pillars" },
         { label: "Timeline", value: "2021" },
       ],
+      designProcess: {
+        methodology: "Design Thinking (Empathize → Prototype)",
+        stages: [
+          {
+            id: "research",
+            number: "01",
+            shortTitle: "Research",
+            title: "Empathize & Discovery Research",
+            method: "Desk Research · Problem Observation · Pandemic Wellness Analysis",
+            summary:
+              "Before sketching any interface, the team mapped how isolation and academic/work pressure affected young adults' emotional wellbeing—and why many still hesitated to open existing mental health apps.",
+            insights: [
+              {
+                title: "Clinical Stigma Creates Hesitation",
+                desc: "Conventional healthcare interfaces felt cold and intimidating, discouraging users who simply needed a gentle emotional check-in.",
+              },
+              {
+                title: "High Friction During Anxiety Spikes",
+                desc: "When experiencing acute stress or panic, users cannot navigate nested menus—calming exercises must be reachable within 1–2 taps.",
+              },
+              {
+                title: "Disconnected Self-Care Habits",
+                desc: "Mood journaling, breathing timers, peer communities, and psychologist booking were scattered across separate apps.",
+              },
+            ],
+            persona: {
+              name: "Young Adult / University Student (18–25)",
+              context: "Experiencing pandemic isolation, irregular sleep, and recurring anxiety",
+              goals: [
+                "Track daily emotional patterns without feeling judged",
+                "Access quick grounding exercises during sudden stress",
+                "Consult a verified psychologist privately from home",
+              ],
+              frustrations: [
+                "Overwhelmed by clinical medical jargon and rigid booking forms",
+                "Forgets to journal when the check-in process feels too long",
+              ],
+            },
+          },
+          {
+            id: "define",
+            number: "02",
+            shortTitle: "Define",
+            title: "Problem Framing & Design Goals",
+            method: "How Might We (HMW) · Pain Point to Feature Mapping",
+            summary:
+              "Synthesized discovery findings into a clear problem statement and mapped every core user frustration directly to a focused product capability.",
+            hmw: "How might we craft a warm, stigma-free digital safe space that pairs instant anxiety relief with private, approachable professional counseling?",
+            mappings: [
+              {
+                pain: "Hard to recognize emotional triggers across busy weeks",
+                goal: "One-tap daily mood & activity check-in with visual Mood Flow and Mood Count analytics.",
+              },
+              {
+                pain: "Panic episodes require immediate, zero-distraction grounding",
+                goal: "Dedicated 4-4-4-4 Box Breathing visual timer pinned directly inside the main Discovery Hub.",
+              },
+              {
+                pain: "Anxiety around first-time therapy and rigid appointments",
+                goal: "Transparent psychologist directory supporting Chat, Voice, and Video teleconsultation modes.",
+              },
+              {
+                pain: "Feeling isolated when navigating emotional struggles alone",
+                goal: "Moderated peer support Community Forum alongside curated wellness podcasts and articles.",
+              },
+            ],
+          },
+          {
+            id: "ia-flow",
+            number: "03",
+            shortTitle: "IA & Flow",
+            title: "Information Architecture & User Flow",
+            method: "5-Pillar App Site Map · Critical Task Flow",
+            summary:
+              "Organized all wellness features into 5 balanced pillars anchored by a clear bottom navigation bar so every critical action stays shallow and predictable.",
+            iaRoot: "Arise Discovery Hub",
+            iaBranches: [
+              { name: "Mood Journal", items: ["Daily Check-In", "Activity Tags", "Mood Flow Chart"] },
+              { name: "Box Breathing", items: ["4-4-4-4 Visual Timer", "Guided Pacing", "Session Reset"] },
+              { name: "Teleconsultation", items: ["Psychologist Directory", "Mode Select", "Booking & Call"] },
+              { name: "Community", items: ["Support Threads", "Safe Sharing", "Peer Replies"] },
+              { name: "Wellness Media", items: ["Audio Podcasts", "Guided Articles", "Saved Picks"] },
+            ],
+            flowTitle: "Critical Flow: Booking a Private Teleconsultation",
+            userFlow: [
+              "Open Discovery Hub",
+              "Browse Verified Psychologists",
+              "Pick Chat / Voice / Video",
+              "Select Time Slot & Confirm",
+              "Enter Private Session Room",
+            ],
+          },
+          {
+            id: "final-ui",
+            number: "04",
+            shortTitle: "Final UI",
+            title: "Visual System, High-Fidelity UI & Prototyping",
+            method: "Design System · 30+ Hi-Fi Screens · Interactive Figma Flow",
+            summary:
+              "Translated the information architecture and user flows into 30+ high-fidelity screens anchored by a calming warm peach & mint visual language, inclusive illustrations, and clickable Figma flows.",
+            visualDecisions: [
+              {
+                title: "Therapeutic Pastel Palette",
+                desc: "Paired Warm Peach (#F9A174) and Soft Mint (#97D2C5) with Deep Navy (#2F4860) typography to balance emotional warmth with strong readability.",
+              },
+              {
+                title: "Reusable Component Library",
+                desc: "Standardized mood badges, breathing indicators, session cards, and bottom navigation states for visual consistency across 30+ screens.",
+              },
+              {
+                title: "End-to-End Clickable Prototype",
+                desc: "Connected onboarding, mood logging, breathing timer, and psychologist booking into an interactive Figma prototype ready for peer walkthroughs.",
+              },
+            ],
+            takeaways: [
+              "Designing for sensitive domains requires stripping away clinical clutter in favor of warmth, clarity, and predictable navigation.",
+              "Structuring information architecture and user flows early allowed our collaborative team to design 30+ screens consistently without rework.",
+            ],
+          },
+        ],
+      },
     },
     {
       id: "unimate-technofair",
@@ -257,6 +378,127 @@ const UI_DESIGN_PROJECTS_DATA = {
         { label: "Methodology", value: "UCD Framework" },
         { label: "Platform", value: "Web & Tablet UI" },
       ],
+      designProcess: {
+        methodology: "User-Centered Design (UCD) 4-Stage Framework",
+        stages: [
+          {
+            id: "research",
+            number: "01",
+            shortTitle: "Context of Use",
+            title: "UCD Stage 1 — Plan & Context of Use",
+            method: "User-Centered Design (UCD) · Student Academic Workflow Observation",
+            summary:
+              "Started by studying how university students coordinate lectures, overlapping deadlines, campus organizations, and group coursework across laptops and tablets.",
+            insights: [
+              {
+                title: "Fragmented Productivity Tools",
+                desc: "Class timetables, task checklists, lecture notes, and group chats are scattered across multiple apps, making weekly priorities hard to see at a glance.",
+              },
+              {
+                title: "The Group Project 'Free Rider' Friction",
+                desc: "Without visible task ownership and deadlines, team assignments often end up unevenly distributed right before submission.",
+              },
+              {
+                title: "Desktop & Tablet Study Switching",
+                desc: "Students draft deliverables on laptops and review schedules or notes on tablets, demanding a consistent multi-viewport workspace.",
+              },
+            ],
+            persona: {
+              name: "Active Undergraduate Student (18–23)",
+              context: "Balancing 6+ courses, group projects, and campus organizations across laptop & tablet",
+              goals: [
+                "See daily hourly classes, deadlines, and notes in one unified view",
+                "Split group work fairly with transparent progress visibility",
+                "Keep project discussions separate from noisy personal chats",
+              ],
+              frustrations: [
+                "Constantly switching apps causes forgotten assignments and missed meetings",
+                "Awkwardness when reminding inactive teammates about unfinished tasks",
+              ],
+            },
+          },
+          {
+            id: "define",
+            number: "02",
+            shortTitle: "Requirements",
+            title: "UCD Stage 2 — Specify User Requirements",
+            method: "How Might We · Requirement Specification",
+            summary:
+              "Translated observed academic friction into concrete user requirements centered on the product promise: 'Fast, Reliable, and Smart Studying'.",
+            hmw: "How might we combine personal hourly academic planning and transparent group accountability into one calm workspace for students?",
+            mappings: [
+              {
+                pain: "Timetable, tasks, and class notes live in separate tools",
+                goal: "Centralized Dashboard timeline + hourly Schedule grid paired directly with To-Do Lists and Notes.",
+              },
+              {
+                pain: "Uneven teamwork and unmonitored group deadlines ('free riders')",
+                goal: "'Team Up' module with explicit per-member task allocation, status tracking, and built-in reminder nudges.",
+              },
+              {
+                pain: "Important project links and decisions get buried in personal chats",
+                goal: "Dedicated 'Discuss Zone' separating direct teammate messages and structured project channels.",
+              },
+              {
+                pain: "Cramped or inconsistent layouts between laptop and tablet screens",
+                goal: "Adaptive web and tablet grid preserving sidebar navigation and comfortable touch/click targets.",
+              },
+            ],
+          },
+          {
+            id: "ia-flow",
+            number: "03",
+            shortTitle: "IA & Flow",
+            title: "UCD Stage 3 — Information Architecture & User Flow",
+            method: "Workspace Site Map · Collaborative Task Flow",
+            summary:
+              "Designed a flat, persistent sidebar architecture across 5 core modules so students can jump between personal scheduling and team execution in one click.",
+            iaRoot: "Unimate Workspace Sidebar",
+            iaBranches: [
+              { name: "Dashboard", items: ["Upcoming Deadlines", "Today Overview", "Quick Summary"] },
+              { name: "Schedule", items: ["Hourly Time Grid", "Integrated To-Do", "Quick Study Notes"] },
+              { name: "Team Up", items: ["Group Spaces", "Member Task Split", "Reminder Nudges"] },
+              { name: "Discuss Zone", items: ["Project Channels", "Direct Messages", "File & Note Context"] },
+              { name: "Settings", items: ["Profile & Courses", "Notifications", "Viewport Preferences"] },
+            ],
+            flowTitle: "Core Flow: Transparent Group Task Delegation (Team Up)",
+            userFlow: [
+              "Open Team Up Workspace",
+              "Create Group Project",
+              "Assign Member Tasks & Due Dates",
+              "Track Progress & Send Nudges",
+              "Sync in Discuss Zone",
+            ],
+          },
+          {
+            id: "final-ui",
+            number: "04",
+            shortTitle: "Final UI",
+            title: "UCD Stage 4 — High-Fidelity UI, Prototype & Evaluation",
+            method: "Responsive Hi-Fi Prototype · Scenario Walkthrough Evaluation",
+            summary:
+              "Translated the workspace architecture and collaboration flows into a cohesive desktop and tablet Figma prototype backed by the TechnoFair 11.0 competition proposal and scenario-based UX evaluation.",
+            visualDecisions: [
+              {
+                title: "Focused Academic Palette",
+                desc: "Applied Deep Navy (#2F4860) and Soft Cobalt (#7DA7D9) on clean white/ice surfaces to sustain focus during long study sessions without visual fatigue.",
+              },
+              {
+                title: "Clear Priority Signaling",
+                desc: "Used subtle warm accents (#FFF7CC) strictly for upcoming deadlines and active task nudges so urgent items stand out cleanly.",
+              },
+              {
+                title: "Scenario-Based Evaluation",
+                desc: "Walked through key student tasks—scheduling hourly classes, delegating group tasks, and messaging teammates—to verify minimal click depth across desktop and tablet.",
+              },
+            ],
+            takeaways: [
+              "Following the 4-stage UCD framework kept every UI screen directly tied to a real student pain point rather than decorative features.",
+              "Structuring workspace hierarchy and task flows early made adapting the interface between desktop and tablet viewports seamless.",
+            ],
+          },
+        ],
+      },
     },
   ],
   id: [
@@ -292,6 +534,127 @@ const UI_DESIGN_PROJECTS_DATA = {
         { label: "Modul Inti", value: "5 Pilar" },
         { label: "Tahun", value: "2021" },
       ],
+      designProcess: {
+        methodology: "Design Thinking (Empathize → Prototype)",
+        stages: [
+          {
+            id: "research",
+            number: "01",
+            shortTitle: "Riset",
+            title: "Empathize & Riset Eksplorasi",
+            method: "Desk Research · Observasi Masalah · Analisis Kesehatan Mental Pandemi",
+            summary:
+              "Sebelum menggambar tampilan antarmuka, tim memetakan dampak isolasi dan tekanan harian pada kesehatan emosional anak muda—serta alasan mengapa banyak pengguna masih enggan membuka aplikasi konseling.",
+            insights: [
+              {
+                title: "Stigma & Kesan Medis yang Kaku",
+                desc: "Aplikasi kesehatan yang terlalu klinis terasa mengintimidasi; pengguna membutuhkan ruang digital yang hangat dan tidak menghakimi.",
+              },
+              {
+                title: "Hambatan Akses saat Cemas Mendadak",
+                desc: "Saat mengalami stres atau panik, pengguna tidak sanggup membuka menu bertingkat—fitur penenang harus bisa diakses dalam 1–2 ketukan.",
+              },
+              {
+                title: "Kebiasaan Self-Care Masih Terpisah-pisah",
+                desc: "Jurnal emosi, latihan napas, forum dukungan, dan jadwal psikolog sebelumnya tersebar di berbagai aplikasi berbeda.",
+              },
+            ],
+            persona: {
+              name: "Mahasiswa / Dewasa Muda (18–25 Tahun)",
+              context: "Menghadapi isolasi pandemi, jadwal tidur tidak teratur, dan kecemasan berulang",
+              goals: [
+                "Mencatat pola emosi harian tanpa merasa dihakimi",
+                "Mengakses teknik relaksasi cepat saat stres muncul tiba-tiba",
+                "Berkonsultasi dengan psikolog terverifikasi secara privat dari rumah",
+              ],
+              frustrations: [
+                "Canggung dengan istilah medis yang kaku dan formulir booking panjang",
+                "Sering berhenti mencatat mood jika alur input terasa terlalu rumit",
+              ],
+            },
+          },
+          {
+            id: "define",
+            number: "02",
+            shortTitle: "Perumusan",
+            title: "Perumusan Masalah & Tujuan Desain",
+            method: "How Might We (HMW) · Pemetaan Kendala ke Fitur",
+            summary:
+              "Menyintesis temuan riset menjadi rumusan masalah yang jelas, lalu memetakan setiap kendala pengguna secara langsung ke solusi fitur yang terukur.",
+            hmw: "Bagaimana kita dapat merancang ruang aman digital yang hangat dan bebas stigma, memadukan pereda cemas instan dengan konseling profesional yang privat?",
+            mappings: [
+              {
+                pain: "Sulit mengenali pemicu perubahan emosi sepanjang minggu",
+                goal: "Check-in suasana hati & aktivitas harian cepat lengkap dengan grafik Mood Flow dan Mood Count.",
+              },
+              {
+                pain: "Saat panik, butuh panduan menenangkan diri tanpa distraksi",
+                goal: "Timer visual Box Breathing 4-4-4-4 yang langsung mudah dijangkau dari halaman utama Discovery.",
+              },
+              {
+                pain: "Ragu memulai sesi konseling pertama karena format yang kaku",
+                goal: "Direktori psikolog transparan dengan pilihan sesi fleksibel: Chat, Suara, dan Video Call.",
+              },
+              {
+                pain: "Merasa sendirian saat menghadapi tekanan emosional",
+                goal: "Forum Komunitas saling dukung yang aman dilengkapi podcast dan artikel kesehatan mental.",
+              },
+            ],
+          },
+          {
+            id: "ia-flow",
+            number: "03",
+            shortTitle: "IA & Alur",
+            title: "Arsitektur Informasi & User Flow",
+            method: "Peta Situs 5 Pilar · Alur Tugas Utama",
+            summary:
+              "Menyusun seluruh fitur perawatan diri ke dalam 5 pilar seimbang dengan navigasi bawah yang konsisten agar setiap aksi penting tetap dangkal dan mudah ditebak.",
+            iaRoot: "Arise Discovery Hub",
+            iaBranches: [
+              { name: "Jurnal Mood", items: ["Check-In Harian", "Tag Aktivitas", "Grafik Mood Flow"] },
+              { name: "Box Breathing", items: ["Timer Visual 4-4-4-4", "Panduan Ritme", "Ulang Sesi"] },
+              { name: "Telekonsultasi", items: ["Direktori Psikolog", "Pilih Mode Sesi", "Booking & Panggilan"] },
+              { name: "Komunitas", items: ["Topik Dukungan", "Berbagi Aman", "Balasan Sebaya"] },
+              { name: "Media Wellness", items: ["Podcast Audio", "Artikel Terkurasi", "Simpan Favorit"] },
+            ],
+            flowTitle: "Alur Utama: Pemesanan Telekonsultasi Privat",
+            userFlow: [
+              "Buka Discovery Hub",
+              "Pilih Psikolog Terverifikasi",
+              "Tentukan Chat / Suara / Video",
+              "Pilih Jadwal & Konfirmasi",
+              "Masuk Ruang Konsultasi Privat",
+            ],
+          },
+          {
+            id: "final-ui",
+            number: "04",
+            shortTitle: "UI Final",
+            title: "Sistem Visual, UI High-Fidelity & Prototipe",
+            method: "Design System · 30+ Layar Hi-Fi · Prototipe Figma Interaktif",
+            summary:
+              "Menerjemahkan arsitektur informasi dan alur pengguna menjadi 30+ layar high-fidelity dengan palet warna warm peach & mint yang menenangkan, ilustrasi inklusif, serta prototipe interaktif.",
+            visualDecisions: [
+              {
+                title: "Palet Pastel yang Menenangkan",
+                desc: "Memadukan Warm Peach (#F9A174) dan Soft Mint (#97D2C5) dengan tipografi Deep Navy (#2F4860) untuk keseimbangan kehangatan dan keterbacaan.",
+              },
+              {
+                title: "Pustaka Komponen Konsisten",
+                desc: "Menstandarkan ikon mood, indikator pernapasan, kartu psikolog, dan navigasi bawah agar 30+ layar tetap seragam.",
+              },
+              {
+                title: "Prototipe Interaktif End-to-End",
+                desc: "Menghubungkan alur onboarding, pelacakan emosi, box breathing, hingga booking telekonsultasi dalam prototipe Figma yang siap diuji coba.",
+              },
+            ],
+            takeaways: [
+              "Mendesain produk kesehatan mental menuntut penghapusan kesan klinis yang kaku demi kehangatan, kejelasan, dan navigasi yang menenangkan.",
+              "Penyusunan arsitektur informasi dan alur pengguna di awal membantu tim kolaborasi menyelesaikan 30+ layar secara konsisten tanpa revisi berulang.",
+            ],
+          },
+        ],
+      },
     },
     {
       id: "unimate-technofair",
@@ -325,6 +688,127 @@ const UI_DESIGN_PROJECTS_DATA = {
         { label: "Metodologi", value: "Kerangka UCD" },
         { label: "Platform", value: "UI Web & Tablet" },
       ],
+      designProcess: {
+        methodology: "User-Centered Design (UCD) 4 Tahap",
+        stages: [
+          {
+            id: "research",
+            number: "01",
+            shortTitle: "Konteks",
+            title: "UCD Tahap 1 — Plan & Context of Use",
+            method: "User-Centered Design (UCD) · Observasi Alur Kerja Mahasiswa",
+            summary:
+              "Dimulai dengan mengamati bagaimana mahasiswa mengatur jadwal kuliah, tenggat tugas, organisasi kampus, serta kerja kelompok menggunakan laptop dan tablet.",
+            insights: [
+              {
+                title: "Aplikasi Produktivitas Terfragmentasi",
+                desc: "Jadwal kuliah, to-do list, catatan, dan obrolan kelompok tersebar di banyak aplikasi berbeda sehingga prioritas mingguan sulit dipantau utuh.",
+              },
+              {
+                title: "Masalah 'Free Rider' dalam Kerja Kelompok",
+                desc: "Tanpa kejelasan pembagian tugas dan progres yang transparan, beban tugas kelompok kerap menumpuk di sebagian anggota saja.",
+              },
+              {
+                title: "Perpindahan Perangkat Laptop & Tablet",
+                desc: "Mahasiswa mengerjakan tugas di laptop namun sering mengecek jadwal atau catatan di tablet, sehingga butuh tata letak lintas layar yang konsisten.",
+              },
+            ],
+            persona: {
+              name: "Mahasiswa Aktif Sarjana (18–23 Tahun)",
+              context: "Menjalani banyak mata kuliah, proyek kelompok, dan kegiatan kampus di laptop & tablet",
+              goals: [
+                "Melihat jadwal per jam, tenggat tugas, dan catatan dalam satu layar terpadu",
+                "Membagi tugas kelompok secara adil dengan status progres transparan",
+                "Memisahkan diskusi proyek kuliah dari obrolan pribadi",
+              ],
+              frustrations: [
+                "Sering lupa tenggat karena harus berpindah-pindah banyak aplikasi",
+                "Merasa sungkan saat harus menagih progres anggota tim yang pasif",
+              ],
+            },
+          },
+          {
+            id: "define",
+            number: "02",
+            shortTitle: "Kebutuhan",
+            title: "UCD Tahap 2 — Spesifikasi Kebutuhan Pengguna",
+            method: "How Might We · Pemetaan Kebutuhan Fungsional",
+            summary:
+              "Menerjemahkan temuan lapangan menjadi kebutuhan fungsional yang selaras dengan janji utama produk: 'Fast, Reliable, and Smart Studying'.",
+            hmw: "Bagaimana kita dapat menyatukan penjadwalan akademik per jam dan akuntabilitas tugas kelompok dalam satu ruang kerja yang rapi bagi mahasiswa?",
+            mappings: [
+              {
+                pain: "Jadwal kuliah, tugas, dan catatan tersebar di aplikasi terpisah",
+                goal: "Dashboard lini masa tenggat + penjadwalan per jam yang langsung terhubung dengan To-Do List dan Notes.",
+              },
+              {
+                pain: "Pembagian kerja tim tidak merata dan memicu masalah 'free rider'",
+                goal: "Modul 'Team Up' dengan penugasan per anggota, pelacakan status, serta tombol pengingat (reminder nudge).",
+              },
+              {
+                pain: "Diskusi dan tautan tugas kelompok tenggelam di chat pribadi",
+                goal: "'Discuss Zone' khusus yang memisahkan pesan langsung anggota dan kanal grup proyek.",
+              },
+              {
+                pain: "Tampilan kurang nyaman saat beralih dari desktop ke tablet",
+                goal: "Grid responsif web & tablet yang mempertahankan sidebar rapi dan target sentuh yang lega.",
+              },
+            ],
+          },
+          {
+            id: "ia-flow",
+            number: "03",
+            shortTitle: "IA & Alur",
+            title: "UCD Tahap 3 — Arsitektur Informasi & User Flow",
+            method: "Peta Navigasi Workspace · Alur Kolaborasi Tim",
+            summary:
+              "Merancang navigasi sidebar datar berisi 5 modul inti agar mahasiswa bisa berpindah dari jadwal pribadi ke koordinasi tim hanya dalam satu klik.",
+            iaRoot: "Sidebar Ruang Kerja Unimate",
+            iaBranches: [
+              { name: "Dashboard", items: ["Lini Masa Tenggat", "Ringkasan Hari Ini", "Ikhtisar Cepat"] },
+              { name: "Schedule", items: ["Grid Jam Kuliah", "To-Do Terintegrasi", "Catatan Cepat"] },
+              { name: "Team Up", items: ["Ruang Proyek", "Pembagian Tugas", "Pengingat Anggota"] },
+              { name: "Discuss Zone", items: ["Kanal Grup Proyek", "Pesan Langsung", "Konteks Berkas"] },
+              { name: "Settings", items: ["Profil & Mata Kuliah", "Notifikasi", "Preferensi Tampilan"] },
+            ],
+            flowTitle: "Alur Utama: Pembagian Tugas Kelompok Transparan (Team Up)",
+            userFlow: [
+              "Buka Modul Team Up",
+              "Buat Ruang Proyek Kelompok",
+              "Tetapkan Tugas & Tenggat Anggota",
+              "Pantau Progres & Kirim Pengingat",
+              "Diskusi di Discuss Zone",
+            ],
+          },
+          {
+            id: "final-ui",
+            number: "04",
+            shortTitle: "UI Final",
+            title: "UCD Tahap 4 — UI High-Fidelity, Prototipe & Evaluasi",
+            method: "Prototipe Responsif Hi-Fi · Evaluasi Skenario Pengguna",
+            summary:
+              "Menerjemahkan arsitektur ruang kerja dan alur kolaborasi menjadi prototipe Figma high-fidelity untuk desktop dan tablet lengkap dengan dokumen proposal kompetisi TechnoFair 11.0.",
+            visualDecisions: [
+              {
+                title: "Palet Fokus Akademik",
+                desc: "Menggunakan Deep Navy (#2F4860) dan Soft Cobalt (#7DA7D9) di atas kanvas putih bersih agar nyaman dilihat saat belajar dalam durasi lama.",
+              },
+              {
+                title: "Penanda Prioritas yang Jelas",
+                desc: "Memanfaatkan aksen kuning lembut (#FFF7CC) khusus untuk tenggat dekat dan pengingat aktif agar prioritas langsung terlihat.",
+              },
+              {
+                title: "Evaluasi Berbasis Skenario",
+                desc: "Menguji skenario utama mahasiswa—mengatur jadwal per jam, membagi tugas tim, dan koordinasi di Discuss Zone—untuk memastikan jumlah klik seminimal mungkin.",
+              },
+            ],
+            takeaways: [
+              "Menerapkan 4 tahap UCD memastikan setiap layar UI benar-benar berangkat dari masalah nyata mahasiswa, bukan sekadar estetika visual.",
+              "Menyusun hierarki ruang kerja dan alur tugas sejak awal mempermudah penyesuaian tata letak antara desktop dan tablet.",
+            ],
+          },
+        ],
+      },
     },
   ],
 };
