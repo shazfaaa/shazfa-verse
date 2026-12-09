@@ -1,9 +1,9 @@
 export const TRANSLATIONS = {
   en: {
     meta: {
-      title: 'Shazfa Delphinia — UI Designer, Web Dev & IT Business Analyst',
+      title: 'Shazfa Delphinia — Product & UI/UX Designer & Business / System Analyst',
       description:
-        'Portfolio of Shazfa Delphinia based in Bekasi, ID: UI Designer, Web Developer, and IT Business Analyst featuring the Ice & Butter palette.',
+        'Portfolio of Shazfa Delphinia based in Bekasi, ID: Product & UI/UX Designer and Business / System Analyst featuring the Ice & Butter palette.',
     },
     nav: {
       about: 'About',
@@ -104,7 +104,7 @@ export const TRANSLATIONS = {
       waCta: 'Chat ↗',
     },
     footer: {
-      roleLine: 'UI Designer · Web Dev · IT BA · Bekasi, ID',
+      roleLine: 'Product & UI/UX Designer · Business & System Analyst · Bekasi, ID',
       backToTop: 'Back to top',
       copyright: 'Shazfa Delphinia Arifinnisa Rasyid. All rights reserved.',
     },
@@ -203,9 +203,9 @@ export const TRANSLATIONS = {
   },
   id: {
     meta: {
-      title: 'Shazfa Delphinia — UI Designer, Web Dev & IT Business Analyst',
+      title: 'Shazfa Delphinia — Product & UI/UX Designer & Business / System Analyst',
       description:
-        'Portofolio Shazfa Delphinia di Bekasi, ID: UI Designer, Web Developer, dan IT Business Analyst dengan palet warna Ice & Butter.',
+        'Portofolio Shazfa Delphinia di Bekasi, ID: Product & UI/UX Designer serta Business / System Analyst dengan palet warna Ice & Butter.',
     },
     nav: {
       about: 'Tentang',
@@ -306,7 +306,7 @@ export const TRANSLATIONS = {
       waCta: 'Chat ↗',
     },
     footer: {
-      roleLine: 'UI Designer · Web Dev · IT BA · Bekasi, ID',
+      roleLine: 'Product & UI/UX Designer · Business & System Analyst · Bekasi, ID',
       backToTop: 'Kembali ke atas',
       copyright: 'Shazfa Delphinia Arifinnisa Rasyid. Hak cipta dilindungi.',
     },

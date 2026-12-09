@@ -1,7 +1,7 @@
 export const PERSONAL_INFO = {
   name: "Shazfa Delphinia",
   fullName: "Shazfa Delphinia Arifinnisa Rasyid",
-  role: "UI Designer · Web Developer · IT Business Analyst",
+  role: "Product & UI/UX Designer · Business & System Analyst",
   university: "Universitas Gunadarma",
   degree: "Information Systems",
   gpa: "3.73 / 4.00",
