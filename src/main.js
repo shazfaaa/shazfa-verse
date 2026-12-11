@@ -3,7 +3,6 @@ import { t } from './data/i18n.js';
 import {
   PERSONAL_INFO,
   getCertificates,
-  getExperienceTimeline,
   getUiDesignProjects,
   getWebDevProjects,
   getAllProjects,
@@ -138,7 +137,6 @@ function applyLanguage(lang) {
   });
 
   // Re-render dynamic JS sections in the selected language
-  renderExperienceTimeline();
   renderSkills();
   renderCertificates();
   renderProjects();
@@ -641,110 +639,89 @@ function renderCertificates() {
 /* 5. UI DESIGN & WEB DEV PROJECT CARDS                             */
 /* ================================================================ */
 function renderProjectCard(project) {
-  const visibleTools = project.tools.slice(0, 3);
-  const extraCount = project.tools.length - visibleTools.length;
+  const visibleTools = project.tools.slice(0, 2);
   const pui = t(currentLang).projectUi;
-  const toolsLine = visibleTools.join(' · ') + (extraCount > 0 ? ` · +${extraCount}` : '');
+  const toolsLine = visibleTools.join(' · ');
   const hasProcess = Boolean(project.designProcess && project.designProcess.stages && project.designProcess.stages.length);
+  const processBreadcrumb = hasProcess
+    ? project.designProcess.stages.map((st) => st.shortTitle).join(' → ')
+    : '';
 
   return `
-  <article class="reveal-on-scroll group bg-white/95 dark:bg-[#151A24]/95 rounded-[26px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#9CC0E6] dark:hover:border-[#72E2E6]/45 shadow-[0_10px_30px_-20px_rgba(47,72,96,0.16)] hover:shadow-[0_24px_52px_-24px_rgba(47,72,96,0.24)] dark:shadow-[0_14px_34px_-22px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_24px_54px_-22px_rgba(0,0,0,0.72)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-    <!-- Gallery-Framed Artwork Stage -->
-    <div class="p-3 sm:p-3.5 pb-0">
-      <button
-        type="button"
-        data-open-project="${escapeHtml(project.id)}"
-        class="relative block w-full rounded-[18px] bg-[#EEF5FD]/80 dark:bg-[#0F141F] p-2.5 sm:p-3 ring-1 ring-[#DCEEFF]/75 dark:ring-[#202838] overflow-hidden cursor-pointer text-left"
-      >
-        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-white dark:bg-[#151A24] shadow-[0_10px_24px_-14px_rgba(47,72,96,0.22)] dark:shadow-none">
-          <img
-            src="${escapeHtml(project.coverImage)}"
-            alt="${escapeHtml(project.title)}"
-            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-            loading="lazy"
-          />
-        </div>
-      </button>
-    </div>
+  <article class="reveal-on-scroll group bg-white/95 dark:bg-[#151A24]/95 rounded-[24px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#8DB6E2] dark:hover:border-[#72E2E6]/45 shadow-[0_8px_26px_-18px_rgba(47,72,96,0.14)] hover:shadow-[0_22px_48px_-22px_rgba(47,72,96,0.22)] dark:shadow-[0_12px_32px_-20px_rgba(0,0,0,0.48)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+    <!-- Clean Single-Layer Visual Showcase -->
+    <button
+      type="button"
+      data-open-project="${escapeHtml(project.id)}"
+      class="relative block w-full aspect-[16/10] bg-[#EEF5FD] dark:bg-[#0F141F] overflow-hidden cursor-pointer text-left"
+    >
+      <img
+        src="${escapeHtml(project.coverImage)}"
+        alt="${escapeHtml(project.title)}"
+        class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+        loading="lazy"
+      />
+      <span class="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2F4860]/90 dark:bg-[#0D1017]/90 backdrop-blur-md text-[#FFF7CC] text-[11px] font-syne font-bold opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-md">
+        <span>${escapeHtml(hasProcess ? pui.processCta : pui.caseStudyCta)}</span>
+        <span>→</span>
+      </span>
+    </button>
 
-    <!-- Clean Editorial Body -->
-    <div class="px-5 sm:px-6 pt-5 pb-4 flex-1 flex flex-col gap-3">
-      <div class="flex items-center justify-between gap-3 text-[11px] font-mono">
-        <span class="text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide truncate">
-          ${escapeHtml(project.categoryLabel)}
-        </span>
-        <span class="shrink-0 text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
-          ${escapeHtml(project.year)}
-        </span>
-      </div>
+    <!-- Clean Typographic Body -->
+    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <p class="text-[11px] font-mono text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide tabular-nums">
+          ${escapeHtml(project.categoryLabel)} · ${escapeHtml(project.year)}
+        </p>
 
-      <button
-        type="button"
-        data-open-project="${escapeHtml(project.id)}"
-        class="text-left cursor-pointer"
-      >
-        <h3 class="font-syne font-bold ${hasProcess ? 'text-xl sm:text-[22px]' : 'text-lg sm:text-[19px]'} tracking-tight text-[#2F4860] dark:text-white leading-snug group-hover:text-[#5C8DC2] dark:group-hover:text-[#FFF7CC] transition-colors">
-          ${escapeHtml(project.title)}
-        </h3>
-      </button>
-
-      <p class="text-[13px] sm:text-sm text-[#2F4860]/72 dark:text-[#DCEEFF]/75 leading-relaxed font-sans-body line-clamp-2">
-        ${escapeHtml(project.summary)}
-      </p>
-
-      ${
-        hasProcess
-          ? `<div class="pt-3 mt-auto border-t border-[#EAF2FC] dark:border-[#202838] space-y-2">
-              <p class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7DA7D9] dark:text-[#FFF7CC]/75">
-                ${escapeHtml(pui.processLabel)}
-              </p>
-              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] font-mono">
-                ${project.designProcess.stages
-                  .map(
-                    (st, idx) => `
-                  <button
-                    type="button"
-                    data-open-project="${escapeHtml(project.id)}"
-                    data-open-stage="${idx}"
-                    class="inline-flex items-center gap-1 text-[#2F4860]/80 dark:text-[#DCEEFF]/85 hover:text-[#2F4860] dark:hover:text-[#FFF7CC] hover:underline underline-offset-4 decoration-[#7DA7D9] dark:decoration-[#72E2E6] transition-colors cursor-pointer"
-                  >
-                    <span class="text-[#7DA7D9] dark:text-[#72E2E6] font-semibold tabular-nums">${escapeHtml(st.number)}</span>
-                    <span>${escapeHtml(st.shortTitle)}</span>
-                  </button>${idx < project.designProcess.stages.length - 1 ? '<span class="text-[#2F4860]/25 dark:text-[#DCEEFF]/25 select-none">›</span>' : ''}`
-                  )
-                  .join('')}
-              </div>
-            </div>`
-          : `<p class="text-[11px] font-mono text-[#2F4860]/50 dark:text-[#DCEEFF]/50 pt-2 mt-auto truncate">
-              ${escapeHtml(toolsLine)}
-            </p>`
-      }
-    </div>
-
-    <!-- Grounded Minimal Footer -->
-    <div class="px-5 sm:px-6 pb-5 pt-3.5 border-t border-[#EAF2FC] dark:border-[#202838] flex items-center justify-between gap-3">
-      <p class="text-xs text-[#2F4860]/58 dark:text-[#DCEEFF]/58 truncate">
-        ${escapeHtml(project.role)}
-      </p>
-      <div class="shrink-0 flex items-center gap-3.5">
-        ${
-          project.liveUrl
-            ? `<a
-                href="${escapeHtml(project.liveUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-mono font-medium text-[#6A96C8] dark:text-[#72E2E6]/90 hover:text-[#2F4860] dark:hover:text-white transition-colors"
-              >Live ↗</a>`
-            : ''
-        }
         <button
           type="button"
           data-open-project="${escapeHtml(project.id)}"
-          class="inline-flex items-center gap-1.5 text-xs font-syne font-bold text-[#2F4860] dark:text-[#FFF7CC] hover:text-[#5C8DC2] dark:hover:text-[#72E2E6] transition-colors cursor-pointer"
+          class="block text-left cursor-pointer"
         >
-          <span>${escapeHtml(hasProcess ? pui.processCta : pui.caseStudyCta)}</span>
-          <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          <h3 class="font-syne font-bold ${hasProcess ? 'text-xl sm:text-[22px]' : 'text-lg sm:text-[19px]'} tracking-tight text-[#2F4860] dark:text-white leading-snug group-hover:text-[#5C8DC2] dark:group-hover:text-[#FFF7CC] transition-colors">
+            ${escapeHtml(project.title)}
+          </h3>
         </button>
+
+        <p class="text-[13px] sm:text-sm text-[#2F4860]/70 dark:text-[#DCEEFF]/72 leading-relaxed font-sans-body line-clamp-2">
+          ${escapeHtml(project.summary)}
+        </p>
+      </div>
+
+      <!-- Single Minimal Action Row -->
+      <div class="pt-3 flex items-center justify-between gap-3 border-t border-[#EDF4FC] dark:border-[#202838]">
+        ${
+          hasProcess
+            ? `<button
+                type="button"
+                data-open-project="${escapeHtml(project.id)}"
+                data-open-stage="0"
+                class="text-[11px] font-mono text-[#2F4860]/60 dark:text-[#DCEEFF]/60 hover:text-[#5C8DC2] dark:hover:text-[#72E2E6] truncate transition-colors cursor-pointer text-left"
+              >${escapeHtml(processBreadcrumb)}</button>`
+            : `<span class="text-[11px] font-mono text-[#2F4860]/55 dark:text-[#DCEEFF]/55 truncate">${escapeHtml(toolsLine)}</span>`
+        }
+
+        <div class="shrink-0 flex items-center gap-3">
+          ${
+            project.liveUrl
+              ? `<a
+                  href="${escapeHtml(project.liveUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-mono font-medium text-[#6A96C8] dark:text-[#72E2E6]/90 hover:text-[#2F4860] dark:hover:text-white transition-colors"
+                >Live ↗</a>`
+              : ''
+          }
+          <button
+            type="button"
+            data-open-project="${escapeHtml(project.id)}"
+            class="inline-flex items-center gap-1 text-xs font-syne font-bold text-[#2F4860] dark:text-[#FFF7CC] hover:text-[#5C8DC2] dark:hover:text-[#72E2E6] transition-colors cursor-pointer"
+          >
+            <span>${escapeHtml(hasProcess ? pui.processCta : pui.caseStudyCta)}</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          </button>
+        </div>
       </div>
     </div>
   </article>`;
@@ -1470,37 +1447,31 @@ function renderITBASection() {
 
   const runa = getRunaData(currentLang);
   const rui = t(currentLang).runaUi;
+  const chapterOverview = runa.chapters.map((ch) => ch.shortTitle).join(' · ');
 
   container.innerHTML = `
-    <div class="group bg-white/95 dark:bg-[#151A24]/95 rounded-[28px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#9CC0E6] dark:hover:border-[#72E2E6]/45 shadow-[0_12px_36px_-22px_rgba(47,72,96,0.16)] hover:shadow-[0_24px_56px_-24px_rgba(47,72,96,0.22)] dark:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.55)] transition-all duration-300 overflow-hidden">
+    <div class="group bg-white/95 dark:bg-[#151A24]/95 rounded-[24px] border border-[#DCEEFF]/90 dark:border-[#232B3A] hover:border-[#8DB6E2] dark:hover:border-[#72E2E6]/45 shadow-[0_10px_32px_-20px_rgba(47,72,96,0.16)] hover:shadow-[0_24px_52px_-24px_rgba(47,72,96,0.22)] dark:shadow-[0_14px_38px_-22px_rgba(0,0,0,0.52)] transition-all duration-300 overflow-hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <!-- Left: Airy Gallery Cover Stage -->
-        <div class="lg:col-span-5 p-4 sm:p-5 lg:p-6 flex items-center justify-center bg-[#EEF5FD]/70 dark:bg-[#0F141F]">
-          <button
-            type="button"
-            id="open-runa-cover-btn"
-            class="block w-full rounded-2xl overflow-hidden bg-white dark:bg-[#151A24] shadow-[0_14px_34px_-16px_rgba(47,72,96,0.26)] dark:shadow-none ring-1 ring-white/80 dark:ring-[#252D3D] cursor-pointer text-left"
-          >
-            <img
-              src="${escapeHtml(runa.itBaCaseStudy.coverImage)}"
-              alt="${escapeHtml(runa.itBaCaseStudy.title)}"
-              class="w-full aspect-[16/11] object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-out"
-              loading="lazy"
-            />
-          </button>
-        </div>
+        <!-- Left: Clean Cover Preview -->
+        <button
+          type="button"
+          id="open-runa-cover-btn"
+          class="lg:col-span-6 relative block w-full bg-[#EEF5FD] dark:bg-[#0F141F] overflow-hidden cursor-pointer text-left"
+        >
+          <img
+            src="${escapeHtml(runa.itBaCaseStudy.coverImage)}"
+            alt="${escapeHtml(runa.itBaCaseStudy.title)}"
+            class="w-full h-full aspect-[16/10] lg:aspect-auto object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-out"
+            loading="lazy"
+          />
+        </button>
 
-        <!-- Right: Editorial Summary & Clean Hairline Chapter Index -->
-        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-              <span class="text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide">
-                ${escapeHtml(runa.itBaCaseStudy.code)} · ${escapeHtml(runa.masterPdf.pageCount)} ${escapeHtml(rui.pagesUnit)} · ${escapeHtml(runa.projectMeta.methodology)}
-              </span>
-              <span class="text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
-                ${escapeHtml(runa.itBaCaseStudy.year)}
-              </span>
-            </div>
+        <!-- Right: Focused Editorial Summary -->
+        <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <p class="text-[11px] font-mono text-[#6A96C8] dark:text-[#72E2E6]/90 tracking-wide tabular-nums">
+              ${escapeHtml(runa.itBaCaseStudy.code)} · ${escapeHtml(runa.masterPdf.pageCount)} ${escapeHtml(rui.pagesUnit)} · ${escapeHtml(runa.projectMeta.methodology)} · ${escapeHtml(runa.itBaCaseStudy.year)}
+            </p>
 
             <div>
               <h3 class="font-syne font-bold text-2xl sm:text-[28px] tracking-tight text-[#2F4860] dark:text-white leading-tight">
@@ -1511,41 +1482,20 @@ function renderITBASection() {
               </p>
             </div>
 
-            <p class="text-[13.5px] sm:text-sm text-[#2F4860]/75 dark:text-[#DCEEFF]/78 leading-relaxed font-sans-body">
+            <p class="text-[13.5px] sm:text-sm text-[#2F4860]/72 dark:text-[#DCEEFF]/75 leading-relaxed font-sans-body line-clamp-3">
               ${escapeHtml(runa.itBaCaseStudy.summary)}
             </p>
-
-            <!-- 6 Chapters Editorial Hairline Index -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 pt-2">
-              ${runa.chapters
-                .map(
-                  (ch) => `
-                <button
-                  type="button"
-                  data-open-runa-chapter="${escapeHtml(ch.id)}"
-                  class="flex items-center justify-between gap-3 py-2.5 border-b border-[#EAF2FC] dark:border-[#202838] hover:border-[#7DA7D9] dark:hover:border-[#72E2E6]/65 text-left transition-colors cursor-pointer group/ch"
-                >
-                  <div class="flex items-baseline gap-2.5 min-w-0">
-                    <span class="text-[11px] font-mono font-semibold text-[#7DA7D9] dark:text-[#72E2E6] tabular-nums shrink-0">${escapeHtml(ch.number)}</span>
-                    <span class="font-syne font-semibold text-[13px] text-[#2F4860] dark:text-white/95 group-hover/ch:text-[#5C8DC2] dark:group-hover/ch:text-[#FFF7CC] truncate transition-colors">
-                      ${escapeHtml(ch.shortTitle)}
-                    </span>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0 text-[10.5px] font-mono text-[#2F4860]/45 dark:text-[#DCEEFF]/45 tabular-nums">
-                    <span>${escapeHtml(ch.pages)}</span>
-                    <span class="opacity-0 -translate-x-1 group-hover/ch:opacity-100 group-hover/ch:translate-x-0 text-[#7DA7D9] dark:text-[#72E2E6] transition-all">→</span>
-                  </div>
-                </button>`
-                )
-                .join('')}
-            </div>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="pt-4 border-t border-[#EDF4FC] dark:border-[#202838] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-[11px] font-mono text-[#2F4860]/55 dark:text-[#DCEEFF]/55 leading-relaxed">
+              ${escapeHtml(chapterOverview)}
+            </p>
+
             <button
               id="open-runa-viewer-btn"
               type="button"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F4860] hover:bg-[#5C8DC2] text-[#FFF7CC] hover:text-white dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF] font-syne font-bold text-xs tracking-wide transition-all cursor-pointer active:scale-95"
+              class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F4860] hover:bg-[#5C8DC2] text-[#FFF7CC] hover:text-white dark:bg-[#FFF7CC] dark:text-[#2F4860] dark:hover:bg-[#DCEEFF] font-syne font-bold text-xs tracking-wide transition-all cursor-pointer active:scale-95"
             >
               <span>${escapeHtml(rui.openCaseStudyBtn)}</span>
               <span>→</span>
@@ -2166,47 +2116,8 @@ function renderRunaDocModal() {
 }
 
 /* ================================================================ */
-/* 8. EXPERIENCE TIMELINE, WORKS FILTER, SCROLL-REVEAL & SCROLL-SPY */
+/* 8. WORKS FILTER, SCROLL-REVEAL & SCROLL-SPY                      */
 /* ================================================================ */
-function renderExperienceTimeline() {
-  const container = document.getElementById('experience-timeline');
-  if (!container) return;
-
-  const timeline = getExperienceTimeline(currentLang);
-  container.innerHTML = timeline
-    .map(
-      (item, idx) => `
-    <div class="reveal-on-scroll relative group pb-6 last:pb-0 border-b border-[#DCEEFF]/70 dark:border-[#252D3D]/70 last:border-b-0">
-      <!-- Timeline Node -->
-      <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#FAFCFF] dark:ring-[#0D1017] ${
-        idx === 0 ? 'bg-[#72E2E6]' : 'bg-[#7DA7D9]'
-      } group-hover:scale-125 transition-transform"></span>
-
-      <div class="space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-bold text-[#2F4860] dark:text-[#FFF7CC] tabular-nums">${escapeHtml(item.year)}</span>
-            <span class="text-[#7DA7D9]/60">·</span>
-            <span class="text-[#7DA7D9] dark:text-[#72E2E6] font-semibold">${escapeHtml(item.badge)}</span>
-          </div>
-          <span class="text-[11px] text-[#2F4860]/55 dark:text-[#DCEEFF]/55">${escapeHtml(item.org)}</span>
-        </div>
-
-        <h4 class="font-syne font-bold text-base text-[#2F4860] dark:text-white leading-snug">
-          ${escapeHtml(item.title)}
-        </h4>
-        <p class="text-xs sm:text-sm text-[#2F4860]/78 dark:text-[#DCEEFF]/80 leading-relaxed font-sans-body">
-          ${escapeHtml(item.desc)}
-        </p>
-
-        <p class="text-[11px] font-mono text-[#7DA7D9] dark:text-[#DCEEFF]/60 pt-1">
-          ${item.tags.map((tag) => escapeHtml(tag)).join(' · ')}
-        </p>
-      </div>
-    </div>`
-    )
-    .join('');
-}
 
 let revealObserver = null;
 
