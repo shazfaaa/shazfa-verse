@@ -19,11 +19,11 @@ const RUNA_DATA_BY_LANG = {
       year: '2026',
       coverImage: withBase('images/runa-cover.png'),
       summary:
-        'A complete IT Business Analyst portfolio consolidated into one 17-page document covering Case Study, BRD (8 BRs), SRS (20 FRs & 5 Business Rules), To-Be Business Process, Product Backlog & 3-Sprint Plan, and UAT Report (94.5% acceptance from 756/800).',
+        'A complete Business & System Analyst portfolio consolidated into one 17-page document covering Case Study, BRD (8 BRs), SRS (20 FRs & 5 Business Rules), To-Be Business Process, Product Backlog & 3-Sprint Plan, and UAT Report (94.5% acceptance from 756/800).',
     },
     projectMeta: {
       targetObject: 'Perumahan Tiara Residence',
-      projectType: 'Self-Initiated ITBA Portfolio',
+      projectType: 'BA/SA & Thesis Documentation',
       year: '2026',
       methodology: 'Agile Scrum',
     },
@@ -35,7 +35,7 @@ const RUNA_DATA_BY_LANG = {
         title: 'RUNA Case Study',
         pages: 'pp. 2–6',
         summary:
-          'Project summary, 5 core business problems, objectives, ITBA roles, Admin & Resident requirements, 3-Sprint Scrum plan, UAT validation, and key learnings.',
+          'Project summary, 5 core business problems, objectives, BA/SA roles, Admin & Resident requirements, 3-Sprint Scrum plan, UAT validation, and key learnings.',
       },
       {
         id: 'brd',
@@ -336,11 +336,11 @@ const RUNA_DATA_BY_LANG = {
       year: '2026',
       coverImage: withBase('images/runa-cover.png'),
       summary:
-        'Portofolio lengkap IT Business Analyst dalam 1 dokumen terpadu (17 halaman) yang mencakup Case Study, BRD (8 BR), SRS (20 FR & 5 Business Rules), Business Process To-Be, Product Backlog & 3 Sprint Plan, hingga UAT Report (skor 94,5% dari 756/800).',
+        'Portofolio lengkap Business & System Analyst dalam 1 dokumen terpadu (17 halaman) yang mencakup Case Study, BRD (8 BR), SRS (20 FR & 5 Business Rules), Business Process To-Be, Product Backlog & 3 Sprint Plan, hingga UAT Report (skor 94,5% dari 756/800).',
     },
     projectMeta: {
       targetObject: 'Perumahan Tiara Residence',
-      projectType: 'Portofolio ITBA Mandiri',
+      projectType: 'Dokumentasi BA/SA & Skripsi',
       year: '2026',
       methodology: 'Agile Scrum',
     },
@@ -352,7 +352,7 @@ const RUNA_DATA_BY_LANG = {
         title: 'Case Study RUNA',
         pages: 'Hal. 2–6',
         summary:
-          'Ringkasan proyek, 5 masalah bisnis, tujuan, peran ITBA, kebutuhan Admin & Warga, perencanaan 3 Sprint Scrum, validasi UAT, dan pembelajaran.',
+          'Ringkasan proyek, 5 masalah bisnis, tujuan, peran BA/SA, kebutuhan Admin & Warga, perencanaan 3 Sprint Scrum, validasi UAT, dan pembelajaran.',
       },
       {
         id: 'brd',

@@ -137,6 +137,8 @@ function applyLanguage(lang) {
   });
 
   // Re-render dynamic JS sections in the selected language
+  renderHighlights();
+  renderOrganizations();
   renderSkills();
   renderCertificates();
   renderProjects();
@@ -505,13 +507,265 @@ function renderMarqueeRibbons() {
 }
 
 /* ================================================================ */
+/* 2.5 ABOUT: OPERATIONS & LEADERSHIP HIGHLIGHTS                    */
+/* ================================================================ */
+function renderHighlights() {
+  const container = document.getElementById('experience-highlights');
+  if (!container) return;
+
+  const h = t(currentLang).highlights;
+  if (!h || !Array.isArray(h.items)) return;
+
+  container.innerHTML = h.items
+    .map(
+      (item) => `
+    <div class="py-4 border-b border-[#DCEEFF]/80 dark:border-[#202838] flex flex-col gap-1">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 class="font-syne font-bold text-sm sm:text-[15px] text-[#2F4860] dark:text-white leading-snug">
+          ${escapeHtml(item.org)}
+          <span class="font-fraunces italic font-normal text-[#5C8DC2] dark:text-[#FFF7CC]/85 ml-1">· ${escapeHtml(item.role)}</span>
+        </h4>
+        <span class="text-[11px] font-mono text-[#2F4860]/50 dark:text-[#DCEEFF]/50 tabular-nums shrink-0">
+          ${escapeHtml(item.period)}
+        </span>
+      </div>
+      <p class="text-xs sm:text-[13px] text-[#2F4860]/72 dark:text-[#DCEEFF]/74 leading-relaxed font-sans-body">
+        ${escapeHtml(item.desc)}
+      </p>
+    </div>`
+    )
+    .join('');
+}
+
+let activeOrgLightbox = null;
+let orgLightboxKeyBound = false;
+
+function renderOrgLightbox() {
+  const modal = document.getElementById('org-lightbox-modal');
+  if (!modal || !activeOrgLightbox) return;
+
+  const { orgName, photos, index } = activeOrgLightbox;
+  const photo = photos[index];
+  if (!photo) return;
+  const hasMultiple = photos.length > 1;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  modal.innerHTML = `
+    <div class="relative w-full max-w-4xl flex flex-col items-center gap-3" data-lightbox-inner>
+      <div class="w-full flex items-center justify-between gap-4 text-white/90">
+        <div class="min-w-0">
+          <p class="font-syne font-bold text-sm sm:text-base truncate">${escapeHtml(orgName)}</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          ${hasMultiple ? `<span class="text-xs font-mono text-white/60 tabular-nums">${index + 1} / ${photos.length}</span>` : ''}
+          <button type="button" data-lightbox-close aria-label="Close preview" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-base transition-colors cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full flex items-center justify-center">
+        ${
+          hasMultiple
+            ? `<button type="button" data-lightbox-prev aria-label="Previous photo" class="absolute left-2 sm:-left-12 z-10 w-9 h-9 rounded-full bg-[#0D1017]/70 sm:bg-white/12 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors cursor-pointer">‹</button>`
+            : ''
+        }
+        <img
+          src="${escapeHtml(photo.src)}"
+          alt="${escapeHtml(photo.alt || orgName)}"
+          class="max-h-[75vh] w-auto max-w-full rounded-xl object-contain shadow-2xl border border-white/10"
+        />
+        ${
+          hasMultiple
+            ? `<button type="button" data-lightbox-next aria-label="Next photo" class="absolute right-2 sm:-right-12 z-10 w-9 h-9 rounded-full bg-[#0D1017]/70 sm:bg-white/12 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors cursor-pointer">›</button>`
+            : ''
+        }
+      </div>
+    </div>
+  `;
+
+  modal.querySelector('[data-lightbox-close]')?.addEventListener('click', closeOrgLightbox);
+  modal.querySelector('[data-lightbox-prev]')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepOrgLightbox(-1);
+  });
+  modal.querySelector('[data-lightbox-next]')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepOrgLightbox(1);
+  });
+  modal.onclick = (e) => {
+    if (e.target === modal) closeOrgLightbox();
+  };
+}
+
+function openOrgLightbox(orgName, photos, index = 0) {
+  if (!Array.isArray(photos) || photos.length === 0) return;
+  activeOrgLightbox = { orgName, photos, index };
+  document.body.style.overflow = 'hidden';
+  renderOrgLightbox();
+
+  if (!orgLightboxKeyBound) {
+    orgLightboxKeyBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (!activeOrgLightbox) return;
+      if (e.key === 'Escape') closeOrgLightbox();
+      if (e.key === 'ArrowRight') stepOrgLightbox(1);
+      if (e.key === 'ArrowLeft') stepOrgLightbox(-1);
+    });
+  }
+}
+
+function stepOrgLightbox(delta) {
+  if (!activeOrgLightbox) return;
+  const len = activeOrgLightbox.photos.length;
+  if (len <= 1) return;
+  activeOrgLightbox.index = (activeOrgLightbox.index + delta + len) % len;
+  renderOrgLightbox();
+}
+
+function closeOrgLightbox() {
+  const modal = document.getElementById('org-lightbox-modal');
+  activeOrgLightbox = null;
+  document.body.style.overflow = '';
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.innerHTML = '';
+  }
+}
+
+function renderOrganizations() {
+  const container = document.getElementById('organizations-list');
+  if (!container) return;
+
+  const orgs = t(currentLang).organizations;
+  if (!orgs || !Array.isArray(orgs.items)) return;
+
+  container.innerHTML = orgs.items
+    .map((item, orgIdx) => {
+      const photos = Array.isArray(item.photos) ? item.photos : [];
+      const hasPhotos = photos.length > 0;
+      const galleryHtml = hasPhotos
+        ? `
+        <div class="md:col-span-5 flex flex-col gap-2">
+          <button type="button" data-org-idx="${orgIdx}" data-photo-idx="0" class="org-photo-btn group relative block w-full ${photos.length === 2 ? 'aspect-[16/9]' : 'aspect-[16/10]'} overflow-hidden rounded-xl border border-[#DCEEFF] dark:border-[#252D3D] bg-[#DCEEFF]/30 dark:bg-[#151A24] cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#7DA7D9]">
+            <img
+              src="${escapeHtml(photos[0].src)}"
+              alt="${escapeHtml(photos[0].alt || item.org)}"
+              style="object-position: ${escapeHtml(photos[0].focus || '50% 50%')};"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </button>
+          ${
+            photos.length > 1
+              ? `<div class="grid ${photos.length === 2 ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
+                  ${photos
+                    .slice(1)
+                    .map(
+                      (p, subIdx) => `
+                    <button type="button" data-org-idx="${orgIdx}" data-photo-idx="${subIdx + 1}" class="org-photo-btn group relative block w-full ${photos.length === 2 ? 'aspect-[16/9]' : 'aspect-[16/10]'} overflow-hidden rounded-lg border border-[#DCEEFF] dark:border-[#252D3D] bg-[#DCEEFF]/30 dark:bg-[#151A24] cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#7DA7D9]">
+                      <img
+                        src="${escapeHtml(p.src)}"
+                        alt="${escapeHtml(p.alt || item.org)}"
+                        style="object-position: ${escapeHtml(p.focus || '50% 50%')};"
+                        loading="lazy"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </button>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>`
+        : '';
+
+      return `
+    <article class="py-7 first:pt-2 last:pb-2 grid grid-cols-1 ${hasPhotos ? 'md:grid-cols-12 gap-6 md:gap-8 items-start' : ''}">
+      ${galleryHtml}
+      <div class="${hasPhotos ? 'md:col-span-7' : ''} flex flex-col gap-3.5">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="font-syne font-bold text-lg sm:text-xl text-[#2F4860] dark:text-white leading-snug">
+              ${escapeHtml(item.org)}
+            </h4>
+            <span class="text-[11px] font-mono text-[#2F4860]/50 dark:text-[#DCEEFF]/55 tabular-nums shrink-0">
+              ${escapeHtml(item.period)}
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+            <span class="font-fraunces italic text-sm sm:text-[15px] text-[#5C8DC2] dark:text-[#FFF7CC]/90">
+              ${escapeHtml(item.role)}
+            </span>
+            <span class="text-[#7DA7D9]/50 dark:text-[#DCEEFF]/30">·</span>
+            <span class="font-mono text-[11px] font-semibold text-[#2F4860]/75 dark:text-[#DCEEFF]/75">
+              ${escapeHtml(item.metric)}
+            </span>
+          </div>
+        </div>
+        <ul class="space-y-2 text-xs sm:text-[13.5px] text-[#2F4860]/80 dark:text-[#DCEEFF]/80 leading-relaxed font-sans-body">
+          ${item.bullets
+            .map(
+              (b) => `
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#7DA7D9] dark:text-[#FFF7CC]/80 mt-1 text-[10px] shrink-0">✦</span>
+              <span>${escapeHtml(b)}</span>
+            </li>`
+            )
+            .join('')}
+        </ul>
+        ${
+          item.instagram
+            ? `<div class="pt-1">
+                <a
+                  href="${escapeHtml(item.instagram)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#5C8DC2] dark:text-[#FFF7CC]/90 hover:text-[#2F4860] dark:hover:text-white underline decoration-[#7DA7D9]/50 underline-offset-4 transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>${escapeHtml(item.instagramLabel || item.instagram)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>`
+            : ''
+        }
+      </div>
+    </article>`;
+    })
+    .join('');
+
+  container.querySelectorAll('.org-photo-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const orgIdx = Number(btn.getAttribute('data-org-idx'));
+      const photoIdx = Number(btn.getAttribute('data-photo-idx'));
+      const orgItem = orgs.items[orgIdx];
+      if (orgItem && Array.isArray(orgItem.photos)) {
+        openOrgLightbox(orgItem.org, orgItem.photos, photoIdx);
+      }
+    });
+  });
+
+  if (activeOrgLightbox) {
+    const matched = orgs.items.find((o) => o.org === activeOrgLightbox.orgName);
+    if (matched && Array.isArray(matched.photos)) {
+      activeOrgLightbox.photos = matched.photos;
+      renderOrgLightbox();
+    }
+  }
+}
+
+/* ================================================================ */
 /* 3. ABOUT SKILLS: SOFTWARE STARS & PERSONAL SKILLS                */
 /* ================================================================ */
 function renderSkills() {
   const starsContainer = document.getElementById('software-stars');
   const personalContainer = document.getElementById('personal-skills');
   const tr = t(currentLang).skills;
-
   const softwareSkills = tr.softwareItems;
 
   if (starsContainer) {
@@ -641,7 +895,7 @@ function renderCertificates() {
 function renderProjectCard(project) {
   const visibleTools = project.tools.slice(0, 2);
   const pui = t(currentLang).projectUi;
-  const toolsLine = visibleTools.join(' · ');
+  const footerMeta = project.cardMeta || visibleTools.join(' · ');
   const hasProcess = Boolean(project.designProcess && project.designProcess.stages && project.designProcess.stages.length);
   const processBreadcrumb = hasProcess
     ? project.designProcess.stages.map((st) => st.shortTitle).join(' → ')
@@ -699,7 +953,7 @@ function renderProjectCard(project) {
                 data-open-stage="0"
                 class="text-[11px] font-mono text-[#2F4860]/60 dark:text-[#DCEEFF]/60 hover:text-[#5C8DC2] dark:hover:text-[#72E2E6] truncate transition-colors cursor-pointer text-left"
               >${escapeHtml(processBreadcrumb)}</button>`
-            : `<span class="text-[11px] font-mono text-[#2F4860]/55 dark:text-[#DCEEFF]/55 truncate">${escapeHtml(toolsLine)}</span>`
+            : `<span class="text-[11px] font-mono text-[#2F4860]/68 dark:text-[#DCEEFF]/68 truncate tabular-nums">${escapeHtml(footerMeta)}</span>`
         }
 
         <div class="shrink-0 flex items-center gap-3">
@@ -1485,6 +1739,26 @@ function renderITBASection() {
             <p class="text-[13.5px] sm:text-sm text-[#2F4860]/72 dark:text-[#DCEEFF]/75 leading-relaxed font-sans-body line-clamp-3">
               ${escapeHtml(runa.itBaCaseStudy.summary)}
             </p>
+
+            ${
+              Array.isArray(rui.metrics)
+                ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3">
+                    ${rui.metrics
+                      .map(
+                        (m) => `
+                      <div class="space-y-0.5">
+                        <p class="font-syne font-extrabold text-lg sm:text-xl text-[#2F4860] dark:text-[#FFF7CC] tabular-nums leading-none">
+                          ${escapeHtml(m.value)}
+                        </p>
+                        <p class="text-[10.5px] font-mono text-[#2F4860]/55 dark:text-[#DCEEFF]/55">
+                          ${escapeHtml(m.label)}
+                        </p>
+                      </div>`
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
           </div>
 
           <div class="pt-4 border-t border-[#EDF4FC] dark:border-[#202838] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1993,7 +2267,7 @@ function renderRunaDocModal() {
         </button>
 
         <span class="font-mono text-xs font-bold text-[#7DA7D9] truncate">
-          RUNA ITBA · ${escapeHtml(currentChapter.number)}. ${escapeHtml(currentChapter.shortTitle)}
+          RUNA BA/SA · ${escapeHtml(currentChapter.number)}. ${escapeHtml(currentChapter.shortTitle)}
         </span>
 
         <button id="runa-close-top" type="button" aria-label="Close RUNA Viewer" class="w-8 h-8 rounded-full bg-[#2F4860] text-[#FFF7CC] hover:bg-[#7DA7D9] hover:text-[#2F4860] flex items-center justify-center text-sm font-bold cursor-pointer">

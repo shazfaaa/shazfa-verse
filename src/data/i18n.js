@@ -1,9 +1,9 @@
 export const TRANSLATIONS = {
   en: {
     meta: {
-      title: 'Shazfa Delphinia — Product & UI/UX Designer & Business / System Analyst',
+      title: 'Shazfa Delphinia — Business & System Analyst & Project Management',
       description:
-        'Portfolio of Shazfa Delphinia based in Bekasi, ID: Product & UI/UX Designer and Business / System Analyst featuring the Ice & Butter palette.',
+        'Portfolio of Shazfa Delphinia based in Bekasi, ID: Business & System Analyst and Project Management featuring the Ice & Butter palette.',
     },
     nav: {
       about: 'About',
@@ -19,9 +19,9 @@ export const TRANSLATIONS = {
       badge: 'about me',
       greeting: "Hello there, I'm",
       p1Html:
-        'I&rsquo;m an <strong class="font-semibold text-[#2F4860] dark:text-white">Information Systems graduate from Universitas Gunadarma (GPA 3.73/4.00)</strong> focusing on <strong class="font-semibold text-[#2F4860] dark:text-white">Product &amp; UI/UX Design</strong> and <strong class="font-semibold text-[#2F4860] dark:text-white">Business &amp; System Analysis</strong>. For my undergraduate thesis (RUNA), I translated 33 functional requirements into 9 core features modeled with UML, database structures, and UI designs&mdash;validated with a 94.5% UAT acceptance score and 100% black-box testing accuracy.',
+        'I&rsquo;m an <strong class="font-semibold text-[#2F4860] dark:text-white">Information Systems graduate from Universitas Gunadarma (GPA 3.73/4.00)</strong> focusing on <strong class="font-semibold text-[#2F4860] dark:text-white">Business &amp; System Analysis</strong> and <strong class="font-semibold text-[#2F4860] dark:text-white">Project Management</strong>. For my undergraduate thesis (RUNA), I translated 33 functional requirements into 9 core features modeled with UML, database structures, and Scrum sprint planning&mdash;validated with a 94.5% UAT acceptance score and 100% black-box testing accuracy.',
       p2Html:
-        'Beyond leading a 5-member cross-functional team on the Scrum-based Learnify capstone, my hands-on roles managing F&amp;B operations at <strong class="font-semibold text-[#2F4860] dark:text-white">Little Sunday Bakehouse</strong> (Co-Founder) and <strong class="font-semibold text-[#2F4860] dark:text-white">Cafe Arvama</strong> (Business Manager) taught me how daily operations, inventory, procurement, and finances translate into intuitive products and clear system requirements.',
+        'Beyond leading a 5-member cross-functional team on the Scrum-based Learnify capstone (task allocation, timelines, and deliverables), my hands-on roles managing F&amp;B operations at <strong class="font-semibold text-[#2F4860] dark:text-white">Little Sunday Bakehouse</strong> (Co-Founder) and <strong class="font-semibold text-[#2F4860] dark:text-white">Cafe Arvama</strong> (Business Manager) taught me how daily operations, inventory, procurement, and finances translate into structured workflows and clear system requirements.',
       photoTag: '✨ Information Systems',
       photoDegree: 'Information Systems · Universitas Gunadarma',
       collabStatus: 'Ready to collaborate',
@@ -38,34 +38,114 @@ export const TRANSLATIONS = {
     timeline: {
       heading: 'Experience & Journey',
     },
+    highlights: {
+      heading: 'Operations & Business',
+      subheading: 'Hands-on business operations & management',
+      items: [
+        {
+          org: 'Little Sunday Bakehouse',
+          role: 'Co-Founder',
+          period: 'Sep 2026 – Present',
+          desc: 'Coordinate weekend production, inventory, procurement & pre-order fulfillment (~20 products/week).',
+        },
+        {
+          org: 'Cafe Arvama',
+          role: 'Business Manager',
+          period: 'Jan 2025 – Mar 2026',
+          desc: 'Led daily F&B operations, supervised 3 staff, managed inventory & maintained financial records.',
+        },
+      ],
+    },
+    organizations: {
+      heading: 'Organizations',
+      subheading: 'Leadership, governance & community coordination',
+      items: [
+        {
+          org: 'UK Badminton Universitas Gunadarma',
+          role: 'Secretary',
+          period: 'Mar 2024 – Aug 2026',
+          metric: '30+ Members',
+          bullets: [
+            'Managed organizational administration and membership records for 30+ members during peak periods.',
+            'Prepared official documentation and funding proposals to support tournament participation.',
+            'Coordinated internal communication and administrative activities for regular training sessions.',
+          ],
+          photos: [
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.13_PM_96a0bab4.jpeg',
+              alt: 'UK Badminton Universitas Gunadarma full squad on court',
+              caption: 'Full squad documentation on court',
+              focus: '50% 76%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.12_PM__1__029c7a10.jpeg',
+              alt: 'UK Badminton Universitas Gunadarma outdoor gathering',
+              caption: 'Outdoor team gathering',
+              focus: '50% 68%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.13_PM__1__dc908e50.jpeg',
+              alt: 'UK Badminton Universitas Gunadarma training session',
+              caption: 'Core team session on court',
+              focus: '50% 76%',
+            },
+          ],
+        },
+        {
+          org: 'Believe In Youth',
+          role: 'Founder',
+          period: 'Aug 2020 – Jan 2023',
+          metric: '40+ Members · 15 Partnerships',
+          bullets: [
+            'Founded and led a youth development organization focused on self-development and social awareness.',
+            'Established 15 partnerships and collaborations with external communities to expand social initiatives.',
+            'Oversaw member recruitment, program planning, and cross-community coordination.',
+          ],
+          instagram: 'https://www.instagram.com/believeinyouth.id/',
+          instagramLabel: '@believeinyouth.id',
+          photos: [
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.09.48_PM_ffd98b51.jpeg',
+              alt: 'Believe In Youth online team meeting on Google Meet',
+              focus: '50% 42%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.09.47_PM_bb6c00c1.jpeg',
+              alt: 'Believe In Youth community session with 18 participants',
+              focus: '50% 42%',
+            },
+          ],
+        },
+      ],
+    },
     skills: {
       softwareHeading: 'Software Skills',
       softwareHint: 'Hover or tap a star to see what it’s used for:',
       personalHeading: 'Personal Skills',
       personalHint: 'Business analysis, Scrum workflows & languages:',
       softwareItems: [
-        { name: 'Figma', usage: 'UI Systems, Wireframing & Interactive Prototyping', color: '#FFF7CC' },
         { name: 'Draw.io', usage: 'UML Diagrams, Business Process & System Flowcharts', color: '#DCEEFF' },
         { name: 'Power BI', usage: 'Data Visualization & Business Performance Reporting', color: '#FFF7CC' },
+        { name: 'Microsoft Office', usage: 'Excel, Word & PowerPoint for BRD/SRS, Sheets & Decks', color: '#DCEEFF' },
+        { name: 'Google Workspace', usage: 'Team Docs, Shared Trackers & Collaborative Planning', color: '#FFF7CC' },
         { name: 'MySQL', usage: 'Relational Database Design & 3NF Normalization', color: '#DCEEFF' },
-        { name: 'Microsoft Office', usage: 'Excel, Word & PowerPoint for BRD/SRS, Sheets & Decks', color: '#FFF7CC' },
-        { name: 'Google Workspace', usage: 'Team Docs, Shared Trackers & Collaborative Planning', color: '#DCEEFF' },
-        { name: 'Canva', usage: 'Visual Assets, Pitch Decks & Brand Materials', color: '#FFF7CC' },
+        { name: 'Figma', usage: 'UI Systems, Wireframing & Interactive Prototyping', color: '#FFF7CC' },
         { name: 'Git & GitHub', usage: 'Version Control & Collaborative Team Workflows', color: '#DCEEFF' },
-        { name: 'Laravel', usage: 'MVC Architecture & RESTful Web Apps', color: '#FFF7CC' },
-        { name: 'HTML5', usage: 'Semantic Page Structure & Accessibility', color: '#DCEEFF' },
-        { name: 'CSS3', usage: 'Tailwind Styling & Responsive Layouts', color: '#FFF7CC' },
-        { name: 'JavaScript', usage: 'DOM Interactions & Frontend Logic', color: '#DCEEFF' },
-        { name: 'PHP', usage: 'Server-Side Logic & Form Processing', color: '#FFF7CC' },
-        { name: 'Bootstrap', usage: 'Responsive Grid Systems & UI Forms', color: '#DCEEFF' },
+        { name: 'Canva', usage: 'Visual Assets, Pitch Decks & Brand Materials', color: '#FFF7CC' },
+        { name: 'Laravel', usage: 'MVC Architecture & RESTful Web Apps', color: '#DCEEFF' },
+        { name: 'HTML5', usage: 'Semantic Page Structure & Accessibility', color: '#FFF7CC' },
+        { name: 'CSS3', usage: 'Tailwind Styling & Responsive Layouts', color: '#DCEEFF' },
+        { name: 'JavaScript', usage: 'DOM Interactions & Frontend Logic', color: '#FFF7CC' },
+        { name: 'PHP', usage: 'Server-Side Logic & Form Processing', color: '#DCEEFF' },
+        { name: 'Bootstrap', usage: 'Responsive Grid Systems & UI Forms', color: '#FFF7CC' },
       ],
       personalItems: [
         'Requirement Analysis',
         'Business Process Modeling',
-        'UML & Database Design',
-        'User Acceptance Testing (UAT)',
         'Agile Scrum & Sprint Planning',
         'Product Backlog Management',
+        'UML & Database Design',
+        'User Acceptance Testing (UAT)',
         'Indonesian (Native) · English (Upper-Intermediate)',
       ],
     },
@@ -76,21 +156,21 @@ export const TRANSLATIONS = {
     works: {
       filterLabel: 'Works',
       filterAll: 'All (6)',
-      filterUi: 'Product & UI/UX (2)',
-      filterWeb: 'Web Dev (3)',
+      filterUi: 'UI/UX Design (2)',
+      filterWeb: 'Project Delivery & Web (3)',
       filterItba: 'Business & System Analyst (1)',
-      uiEyebrow: '01 · UX RESEARCH & PRODUCT INTERFACE',
-      uiHeading: 'Product & UI/UX Design',
-      uiDesc:
-        'End-to-end case studies from research and user flows to high-fidelity interactive prototypes.',
-      webEyebrow: '02 · FULL-STACK & FRONTEND ENGINEERING',
-      webHeading: 'Web Development',
-      webDesc:
-        'Modular web applications built with Laravel, JavaScript, and relational databases.',
-      itbaEyebrow: '03 · BUSINESS PROCESS & SYSTEM ANALYSIS',
+      itbaEyebrow: '01 · BUSINESS PROCESS & SYSTEM ANALYSIS',
       itbaHeading: 'Business & System Analyst',
       itbaDesc:
         'Requirements engineering, business process modeling, Scrum delivery, and UAT validation.',
+      webEyebrow: '02 · AGILE SCRUM, COORDINATION & DELIVERY',
+      webHeading: 'Project Delivery & Web',
+      webDesc:
+        'Cross-functional team leadership, sprint planning, and end-to-end web system execution.',
+      uiEyebrow: '03 · USER RESEARCH & INTERFACE PROTOTYPING',
+      uiHeading: 'UI/UX Design',
+      uiDesc:
+        'A supporting strength—translating user needs into clear flows and prototypes to align stakeholders and developers.',
     },
     contact: {
       eyebrow: 'DIRECT COMMUNICATION',
@@ -106,7 +186,7 @@ export const TRANSLATIONS = {
       waCta: 'Chat ↗',
     },
     footer: {
-      roleLine: 'Product & UI/UX Designer · Business & System Analyst · Bekasi, ID',
+      roleLine: 'Business & System Analyst · Project Management · Bekasi, ID',
       backToTop: 'Back to top',
       copyright: 'Shazfa Delphinia Arifinnisa Rasyid. All rights reserved.',
     },
@@ -158,7 +238,13 @@ export const TRANSLATIONS = {
     },
     runaUi: {
       pagesUnit: 'Pages',
-      openCaseStudyBtn: 'Open Case Study & ITBA Document',
+      openCaseStudyBtn: 'Open Case Study & BA/SA Document',
+      metrics: [
+        { value: '33→9', label: 'Reqs to Features' },
+        { value: '94.5%', label: 'UAT Score' },
+        { value: '29/29', label: 'Black-Box Tests' },
+        { value: '3', label: 'Scrum Sprints' },
+      ],
       openPdf: 'Open PDF',
       downloadPdf: 'Download',
       masterPdfDesc:
@@ -168,7 +254,7 @@ export const TRANSLATIONS = {
       ch1Problems: '5 Core Business Problems',
       ch1Objectives: 'Project Objectives & Outcomes',
       ch1Outcomes: 'Key Outcomes',
-      ch1Responsibilities: 'IT Business Analyst Responsibilities',
+      ch1Responsibilities: 'Business & System Analyst Responsibilities',
       ch1AdminNeeds: 'Admin / Management Needs',
       ch1WargaNeeds: 'Resident Needs',
       ch1KeyLearning: '✦ Key Learning',
@@ -205,9 +291,9 @@ export const TRANSLATIONS = {
   },
   id: {
     meta: {
-      title: 'Shazfa Delphinia — Product & UI/UX Designer & Business / System Analyst',
+      title: 'Shazfa Delphinia — Business & System Analyst & Project Management',
       description:
-        'Portofolio Shazfa Delphinia di Bekasi, ID: Product & UI/UX Designer serta Business / System Analyst dengan palet warna Ice & Butter.',
+        'Portofolio Shazfa Delphinia di Bekasi, ID: Business & System Analyst serta Project Management dengan palet warna Ice & Butter.',
     },
     nav: {
       about: 'Tentang',
@@ -223,9 +309,9 @@ export const TRANSLATIONS = {
       badge: 'tentang saya',
       greeting: 'Halo, saya',
       p1Html:
-        'Saya adalah <strong class="font-semibold text-[#2F4860] dark:text-white">lulusan Sistem Informasi Universitas Gunadarma (IPK 3,73/4,00)</strong> yang berfokus pada <strong class="font-semibold text-[#2F4860] dark:text-white">Product &amp; UI/UX Design</strong> serta <strong class="font-semibold text-[#2F4860] dark:text-white">Business &amp; System Analysis</strong>. Pada proyek skripsi RUNA, saya menganalisis 33 kebutuhan fungsional menjadi 9 fitur utama dalam model UML, struktur basis data, dan desain UI dengan skor UAT 94,5% serta 100% lulus black-box testing.',
+        'Saya adalah <strong class="font-semibold text-[#2F4860] dark:text-white">lulusan Sistem Informasi Universitas Gunadarma (IPK 3,73/4,00)</strong> yang berfokus pada <strong class="font-semibold text-[#2F4860] dark:text-white">Business &amp; System Analysis</strong> serta <strong class="font-semibold text-[#2F4860] dark:text-white">Project Management</strong>. Pada proyek skripsi RUNA, saya menganalisis 33 kebutuhan fungsional menjadi 9 fitur utama dalam model UML, struktur basis data, dan perencanaan sprint Scrum dengan skor UAT 94,5% serta 100% lulus black-box testing.',
       p2Html:
-        'Selain memimpin tim lintas fungsi beranggotakan 5 orang pada capstone Learnify berbasis Scrum, pengalaman mengelola operasional F&amp;B di <strong class="font-semibold text-[#2F4860] dark:text-white">Little Sunday Bakehouse</strong> (Co-Founder) dan <strong class="font-semibold text-[#2F4860] dark:text-white">Cafe Arvama</strong> (Business Manager) membentuk pemahaman praktis saya dalam menerjemahkan proses bisnis, inventaris, dan alur kerja menjadi produk digital serta kebutuhan sistem yang tepat guna.',
+        'Selain memimpin tim lintas fungsi beranggotakan 5 orang pada capstone Learnify berbasis Scrum (pembagian tugas, jadwal, dan deliverable), pengalaman mengelola operasional F&amp;B di <strong class="font-semibold text-[#2F4860] dark:text-white">Little Sunday Bakehouse</strong> (Co-Founder) dan <strong class="font-semibold text-[#2F4860] dark:text-white">Cafe Arvama</strong> (Business Manager) membentuk pemahaman praktis saya dalam menerjemahkan operasional, inventaris, dan alur kerja menjadi sistem yang terstruktur dan efektif.',
       photoTag: '✨ Sistem Informasi',
       photoDegree: 'Sistem Informasi · Universitas Gunadarma',
       collabStatus: 'Siap berkolaborasi',
@@ -242,34 +328,114 @@ export const TRANSLATIONS = {
     timeline: {
       heading: 'Pengalaman & Perjalanan',
     },
+    highlights: {
+      heading: 'Operasional & Bisnis',
+      subheading: 'Pengalaman operasional & manajemen bisnis',
+      items: [
+        {
+          org: 'Little Sunday Bakehouse',
+          role: 'Co-Founder',
+          period: 'Sep 2026 – Sekarang',
+          desc: 'Mengatur produksi akhir pekan, inventaris, pengadaan & pre-order (~20 produk/minggu).',
+        },
+        {
+          org: 'Cafe Arvama',
+          role: 'Business Manager',
+          period: 'Jan 2025 – Mar 2026',
+          desc: 'Mengelola operasional harian F&B, supervisi 3 staf, stok bahan & pencatatan keuangan.',
+        },
+      ],
+    },
+    organizations: {
+      heading: 'Organisasi',
+      subheading: 'Kepemimpinan, administrasi & koordinasi komunitas',
+      items: [
+        {
+          org: 'UK Badminton Universitas Gunadarma',
+          role: 'Sekretaris',
+          period: 'Mar 2024 – Agu 2026',
+          metric: '30+ Anggota',
+          bullets: [
+            'Mengelola administrasi organisasi dan data keanggotaan untuk lebih dari 30 anggota pada periode puncak.',
+            'Menyusun dokumen resmi serta proposal pendanaan untuk mendukung partisipasi turnamen klub.',
+            'Mengoordinasikan komunikasi internal dan kegiatan administrasi untuk mendukung jadwal latihan rutin.',
+          ],
+          photos: [
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.13_PM_96a0bab4.jpeg',
+              alt: 'Foto bersama seluruh anggota UK Badminton Universitas Gunadarma di lapangan',
+              caption: 'Dokumentasi bersama di lapangan',
+              focus: '50% 76%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.12_PM__1__029c7a10.jpeg',
+              alt: 'Kegiatan kebersamaan luar ruangan UK Badminton Universitas Gunadarma',
+              caption: 'Kebersamaan tim di luar lapangan',
+              focus: '50% 68%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.13.13_PM__1__dc908e50.jpeg',
+              alt: 'Sesi latihan bersama tim UK Badminton Universitas Gunadarma',
+              caption: 'Sesi tim inti di lapangan',
+              focus: '50% 76%',
+            },
+          ],
+        },
+        {
+          org: 'Believe In Youth',
+          role: 'Founder',
+          period: 'Agu 2020 – Jan 2023',
+          metric: '40+ Anggota · 15 Kolaborasi',
+          bullets: [
+            'Mendirikan dan memimpin organisasi kepemudaan dengan fokus pengembangan diri dan kepedulian sosial.',
+            'Membangun 15 kemitraan dan kolaborasi dengan komunitas eksternal untuk memperluas dampak program.',
+            'Mengawasi rekrutmen anggota, perencanaan program kerja, dan koordinasi lintas komunitas.',
+          ],
+          instagram: 'https://www.instagram.com/believeinyouth.id/',
+          instagramLabel: '@believeinyouth.id',
+          photos: [
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.09.48_PM_ffd98b51.jpeg',
+              alt: 'Pertemuan daring tim inti Believe In Youth di Google Meet',
+              focus: '50% 42%',
+            },
+            {
+              src: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_5.09.47_PM_bb6c00c1.jpeg',
+              alt: 'Sesi komunitas Believe In Youth bersama 18 peserta',
+              focus: '50% 42%',
+            },
+          ],
+        },
+      ],
+    },
     skills: {
       softwareHeading: 'Keahlian Perangkat Lunak',
       softwareHint: 'Arahkan kursor atau ketuk bintang untuk melihat kegunaannya:',
       personalHeading: 'Keahlian Personal',
       personalHint: 'Analisis bisnis, alur Scrum & bahasa:',
       softwareItems: [
-        { name: 'Figma', usage: 'Sistem UI, Wireframing & Prototipe Interaktif', color: '#FFF7CC' },
         { name: 'Draw.io', usage: 'Diagram UML, Proses Bisnis & Alur Sistem', color: '#DCEEFF' },
         { name: 'Power BI', usage: 'Visualisasi Data & Pelaporan Kinerja Bisnis', color: '#FFF7CC' },
+        { name: 'Microsoft Office', usage: 'Excel, Word & PowerPoint untuk BRD/SRS & Presentasi', color: '#DCEEFF' },
+        { name: 'Google Workspace', usage: 'Dokumen Tim, Pelacakan Data & Kolaborasi Proyek', color: '#FFF7CC' },
         { name: 'MySQL', usage: 'Desain Basis Data Relasional & Normalisasi 3NF', color: '#DCEEFF' },
-        { name: 'Microsoft Office', usage: 'Excel, Word & PowerPoint untuk BRD/SRS & Presentasi', color: '#FFF7CC' },
-        { name: 'Google Workspace', usage: 'Dokumen Tim, Pelacakan Data & Kolaborasi Proyek', color: '#DCEEFF' },
-        { name: 'Canva', usage: 'Aset Visual, Pitch Deck & Materi Promosi', color: '#FFF7CC' },
+        { name: 'Figma', usage: 'Sistem UI, Wireframing & Prototipe Interaktif', color: '#FFF7CC' },
         { name: 'Git & GitHub', usage: 'Kontrol Versi & Kolaborasi Pengembangan Tim', color: '#DCEEFF' },
-        { name: 'Laravel', usage: 'Arsitektur MVC & Aplikasi Web RESTful', color: '#FFF7CC' },
-        { name: 'HTML5', usage: 'Struktur Halaman Semantik & Aksesibilitas', color: '#DCEEFF' },
-        { name: 'CSS3', usage: 'Styling Tailwind & Tata Letak Responsif', color: '#FFF7CC' },
-        { name: 'JavaScript', usage: 'Interaksi DOM & Logika Frontend', color: '#DCEEFF' },
-        { name: 'PHP', usage: 'Logika Server-Side & Pemrosesan Data', color: '#FFF7CC' },
-        { name: 'Bootstrap', usage: 'Sistem Grid Responsif & Formulir UI', color: '#DCEEFF' },
+        { name: 'Canva', usage: 'Aset Visual, Pitch Deck & Materi Promosi', color: '#FFF7CC' },
+        { name: 'Laravel', usage: 'Arsitektur MVC & Aplikasi Web RESTful', color: '#DCEEFF' },
+        { name: 'HTML5', usage: 'Struktur Halaman Semantik & Aksesibilitas', color: '#FFF7CC' },
+        { name: 'CSS3', usage: 'Styling Tailwind & Tata Letak Responsif', color: '#DCEEFF' },
+        { name: 'JavaScript', usage: 'Interaksi DOM & Logika Frontend', color: '#FFF7CC' },
+        { name: 'PHP', usage: 'Logika Server-Side & Pemrosesan Data', color: '#DCEEFF' },
+        { name: 'Bootstrap', usage: 'Sistem Grid Responsif & Formulir UI', color: '#FFF7CC' },
       ],
       personalItems: [
         'Requirement Analysis',
         'Business Process Modeling',
-        'Pemodelan UML & Desain Database',
-        'User Acceptance Testing (UAT)',
         'Agile Scrum & Sprint Planning',
         'Product Backlog Management',
+        'Pemodelan UML & Desain Database',
+        'User Acceptance Testing (UAT)',
         'Indonesia (Native) · Inggris (Upper-Intermediate)',
       ],
     },
@@ -280,21 +446,21 @@ export const TRANSLATIONS = {
     works: {
       filterLabel: 'Karya',
       filterAll: 'Semua (6)',
-      filterUi: 'Product & UI/UX (2)',
-      filterWeb: 'Web Dev (3)',
+      filterUi: 'Desain UI/UX (2)',
+      filterWeb: 'Manajemen Proyek & Web (3)',
       filterItba: 'Business & System Analyst (1)',
-      uiEyebrow: '01 · RISET UX & DESAIN PRODUK',
-      uiHeading: 'Desain Produk & UI/UX',
-      uiDesc:
-        'Studi kasus menyeluruh dari riset pengguna dan alur produk hingga prototipe interaktif.',
-      webEyebrow: '02 · PENGEMBANGAN WEB',
-      webHeading: 'Web Development',
-      webDesc:
-        'Aplikasi web modular dengan Laravel, JavaScript, dan basis data relasional.',
-      itbaEyebrow: '03 · PROSES BISNIS & ANALISIS SISTEM',
+      itbaEyebrow: '01 · PROSES BISNIS & ANALISIS SISTEM',
       itbaHeading: 'Business & System Analyst',
       itbaDesc:
         'Analisis kebutuhan (BRD, SRS), pemodelan proses bisnis, Scrum, dan evaluasi UAT.',
+      webEyebrow: '02 · AGILE SCRUM, KOORDINASI & DELIVERY',
+      webHeading: 'Manajemen Proyek & Web',
+      webDesc:
+        'Kepemimpinan tim lintas fungsi, perencanaan sprint, dan eksekusi sistem web menyeluruh.',
+      uiEyebrow: '03 · RISET PENGGUNA & PROTOTIPE ANTARMUKA',
+      uiHeading: 'Desain UI/UX',
+      uiDesc:
+        'Kemampuan pendukung—menerjemahkan kebutuhan pengguna menjadi alur dan prototipe agar tim bisnis dan developer selaras.',
     },
     contact: {
       eyebrow: 'KOMUNIKASI LANGSUNG',
@@ -310,7 +476,7 @@ export const TRANSLATIONS = {
       waCta: 'Chat ↗',
     },
     footer: {
-      roleLine: 'Product & UI/UX Designer · Business & System Analyst · Bekasi, ID',
+      roleLine: 'Business & System Analyst · Project Management · Bekasi, ID',
       backToTop: 'Kembali ke atas',
       copyright: 'Shazfa Delphinia Arifinnisa Rasyid. Hak cipta dilindungi.',
     },
@@ -362,7 +528,13 @@ export const TRANSLATIONS = {
     },
     runaUi: {
       pagesUnit: 'Halaman',
-      openCaseStudyBtn: 'Buka Studi Kasus & Dokumen ITBA',
+      openCaseStudyBtn: 'Buka Studi Kasus & Dokumen BA/SA',
+      metrics: [
+        { value: '33→9', label: 'Kebutuhan ke Fitur' },
+        { value: '94,5%', label: 'Skor UAT' },
+        { value: '29/29', label: 'Black-Box Test' },
+        { value: '3', label: 'Sprint Scrum' },
+      ],
       openPdf: 'Buka PDF',
       downloadPdf: 'Unduh',
       masterPdfDesc:
@@ -372,7 +544,7 @@ export const TRANSLATIONS = {
       ch1Problems: '5 Masalah Bisnis Utama',
       ch1Objectives: 'Tujuan Proyek & Hasil Akhir',
       ch1Outcomes: 'Capaian Utama',
-      ch1Responsibilities: 'Tanggung Jawab IT Business Analyst',
+      ch1Responsibilities: 'Tanggung Jawab Business & System Analyst',
       ch1AdminNeeds: 'Kebutuhan Admin / Pengurus',
       ch1WargaNeeds: 'Kebutuhan Warga',
       ch1KeyLearning: '✦ Pembelajaran Utama',
